@@ -1,12 +1,12 @@
 # Limits of Joint Two-Source Attribution under Fully Overlapped Stable Signature Watermarks
 
-We ask how often we can identify both contributors to a fully overlapped blend of two independently watermarked images while keeping the false-attribution rate (FAR) within 0.1% in each query group. We use a frozen 48-bit Stable Signature extractor and 1,024 registered keys.
+We ask how often we can identify both contributors to a fully overlapped blend of two independently watermarked images while keeping the false-attribution rate (FAR) within 0.1% in each query group. We use a frozen 48-bit Stable Signature extractor and 1,024 registered keys. We evaluate exact recovery of the unordered pair from one image. Detecting a watermark or identifying just one contributor leaves the two-source question unresolved.
 
 [Download the reproducibility ZIP](reproducibility/Stable_Signature_reproducibility.zip) · [Versioned ZIP](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/jisa-repro-v2/reproducibility/Stable_Signature_reproducibility.zip) · [SHA-256 manifest](SHA256SUMS)
 
 ![Experimental workflow from the manuscript](figures/figure_01_workflow.png)
 
-[Figure 1 vector PDF](figures/figure_01_workflow.pdf) · [All seven manuscript figures](figures/)
+[Figure 1 vector PDF](figures/figure_01_workflow.pdf) · [All seven manuscript figures](figures/) · [Processing comparisons and intervals (Table 7)](tables/fi2_processing_contrasts.csv)
 
 | Source A, key 506 | Source B, key 77 | 50:50 blend after JPEG quality 50 |
 | --- | --- | --- |
@@ -17,12 +17,13 @@ We extracted these three raster panels directly from the Figure 1 PDF. They show
 ## 1. Evaluation protocol
 
 - We use the original COCO-caption study to map recovery over 76 blend and processing conditions. We use separate WIT-caption splits for CA2 calibration and FI2 evaluation, with 40,000 and 50,000 queries per group, respectively. [Operating range](figures/figure_02_operating_range.pdf) · [Locked protocol](records/locked_protocol.json)
+- We allocated 128 keys outside the registry to four disjoint blocks of 32 for TR, DV, CA and FI. For G3, CA2 reuses the CA block and FI2 reuses the FI block. We used new image-source pairs and separate pools of registered key combinations. Our FAR bounds apply to the sampled mixtures with this keybook. They do not establish the same bound for new key populations or every processing and blend-ratio combination.
 - We compare a joint set judge, an independent judge and a nonnegative least-squares rule using the same top-32 candidate list. We calibrate one threshold per rule across G0–G3. We count a false attribution whenever a returned registered ID is absent from the query. We count exact recovery in G2 when both returned IDs match the two true registered keys.
 - G0 contains unmarked inputs, G1 contains one registered source, G2 contains two distinct registered sources, and G3 contains unregistered signatures. The locked FAR limits cover the sampled mixture within each group. [Group-level bounds](figures/figure_03_confirmation_far.pdf) · [Candidate coverage](figures/figure_04_candidate_coverage.pdf)
 
 ## 2. Locked results and exploratory controls
 
-We report the primary seed on 50,000 FI2-G2 pairs. The gain is joint recovery minus baseline recovery.
+We report the primary seed (11) on 50,000 FI2-G2 pairs. The gain is joint recovery minus baseline recovery. All 104 locked FAR upper bounds met the 0.1% budget. The largest was 0.05942%. H1-F met the prespecified support criteria. The 4.314-point gain fell short of the separate five-point reporting target.
 
 | Analysis | Joint recovery | Baseline recovery | Gain (percentage points) | Result |
 | --- | ---: | ---: | ---: | --- |
@@ -31,9 +32,30 @@ We report the primary seed on 50,000 FI2-G2 pairs. The gain is joint recovery mi
 | Locked C6-F, locked baseline (λ=0.20) | 2,241 (4.482%) | 840 (1.680%) | +2.802 | Supported |
 | Exploratory C6-F, G2-selected baseline (λ=0) | 2,241 (4.482%) | 1,632 (3.264%) | +1.218 | Inconclusive across seeds |
 
-We locked λ=0.20 using pre-threshold exact-set accuracy across all groups on the original development data. For the G2-selected baseline, we screened 23 penalties from 0 to 1.00 using split CA2 FAR bounds and ranked the eligible penalties by calibrated DV-G2 exact recovery. Six values tied at 65 of 2,000 pairs, and we selected the smallest. On the reused FI2 queries, the G2-selected baseline led the joint judge by 0.180 points at seed 33. [Development penalty grid](tables/c6_development_grid.csv) · [Paired effects](tables/paired_comparisons.csv)
+We locked λ=0.20 using pre-threshold exact-set accuracy across all groups on the original development data. For the G2-selected baseline, we screened 23 penalties from 0 to 1.00 using split CA2 FAR bounds and ranked the eligible penalties by calibrated DV-G2 exact recovery. Six values (0, 0.005, 0.01, 0.02, 0.03 and 0.04) tied at 65 of 2,000 pairs. We selected the smallest. All six had a full-CA2 threshold of 0.166887 to six decimals. A pair can reproduce a singleton fit by giving its second member zero weight, so the winning margin of a singleton is at most λ. None of these six cutoffs allows a singleton to pass. On the reused FI2 queries, the G2-selected baseline led the joint judge by 0.180 points at seed 33. [Development penalty grid](tables/c6_development_grid.csv) · [Paired effects](tables/paired_comparisons.csv)
 
-We observed a trade-off between recovering the full pair and obtaining a correct lead. The joint judge abstained on 71.302% of G2 queries. Independent decisions returned at least one correct ID without a false ID on 69.774% of G2 queries, compared with 28.696% for the joint judge. [Attribution evidence](figures/figure_05_attribution_evidence.pdf) · [Illustrated failure cases](figures/figure_06_failure_examples.pdf) · [Decision sensitivity](figures/figure_07_decision_sensitivity.pdf)
+### Recovery by processing condition and training seed
+
+We matched the stored FI2-G2 outcomes by source pair. Each pair has one processing condition. The table gives exact pair counts. Both least-squares rules use the same outputs across training seeds.
+
+| Processing | Pairs | Joint 11 | Joint 22 | Joint 33 | Locked LS (λ=0.20) | G2-selected LS (λ=0) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Unprocessed | 12,557 | 1,842 | 1,918 | 1,442 | 692 | 1,335 |
+| JPEG 80 | 12,559 | 334 | 393 | 97 | 107 | 227 |
+| JPEG 50 | 12,452 | 55 | 81 | 3 | 31 | 60 |
+| Half-scale resize | 12,432 | 10 | 15 | 0 | 10 | 10 |
+
+At seed 33, the joint rule recovered 107 more unprocessed pairs than the G2-selected baseline. It recovered 130 fewer after JPEG 80, 57 fewer after JPEG 50 and 10 fewer after resizing. These differences sum to −90 pairs (−0.180 percentage points). At seed 11, the joint rule and each least-squares baseline recovered ten resized pairs. In each comparison, only one success was shared.
+
+The joint rule exceeded the independent rule in 11 of 12 seed-by-condition comparisons. Both recovered zero resized pairs at seed 33. We treat these comparisons as exploratory. The locked H1-F and C6-F results concern the prespecified mixture. The G2-selected comparison remains inconclusive.
+
+### Practical interpretation
+
+At seed 11 we recovered both IDs on 14.669% of unprocessed blends and 1.066% of compressed or resized blends with the joint judge. In the original RTX 5080 measurements, training this judge took 259.7 seconds. Neither least-squares rule requires judge training. Median batch-one latency through proposal generation was 10.37 ms for the joint judge and 9.95 ms for locked least squares.
+
+We observed a trade-off between recovering the full pair and obtaining a correct lead. The joint judge abstained on 71.302%, 72.630% and 95.938% of G2 queries at seeds 11, 22 and 33. Withholding nonempty proposals accounted for 11,484 of the 12,318 additional abstentions between seeds 11 and 33. Both weights and cutoffs varied across seeds. At seed 11, independent decisions returned at least one correct ID without a false ID on 69.774% of G2 queries, compared with 28.696% for the joint judge, 45.932% for the locked baseline and 3.264% for the G2-selected baseline. We report this lead rate separately from exact recovery. [Attribution evidence](figures/figure_05_attribution_evidence.pdf) · [Illustrated failure cases](figures/figure_06_failure_examples.pdf) · [Decision sensitivity](figures/figure_07_decision_sensitivity.pdf)
+
+The original H1 and H2 tests remain inconclusive. In the follow-up, C1-F, C2-F, C4-F and C5-F met their support criteria. C3-F and H2-F remain inconclusive. The explanatory model's estimated 8.708% Brier loss reduction on H2f2 did not recur in the secondary FI2 analysis, where loss increased by 7.12%.
 
 ## 3. Numerical audit records
 
@@ -43,6 +65,7 @@ We observed a trade-off between recovering the full pair and obtaining a correct
 | [Locked FI2 FAR](tables/locked_fi2_far.csv) | Counts, observed FAR and adjusted upper limits for every configuration and group |
 | [FI2 G2 outcomes](tables/fi2_g2_outputs.csv) | Exact pairs, correct singletons, abstentions and incorrect outputs |
 | [FI2 condition and group results](tables/fi2_strata.csv) | Counts and pointwise FAR upper limits by blend and processing condition |
+| [FI2 processing comparisons (Table 7)](tables/fi2_processing_contrasts.csv) | Exact counts, discordant counts, paired differences and pointwise 95% intervals for all 36 comparisons |
 | [CA2 sensitivity](records/ca2_sensitivity.json) | Threshold variation and changes in recovery with FI2 scores held fixed |
 | [Appendix B.2 contrast](records/fi2a_contrast.json) | Recorded pair-level Brier summary, bootstrap interval and p-value |
 | [Reproducibility ZIP and file map](reproducibility/) | CA2/FI2 scores and registered targets, paired control outcomes, paired Brier losses, and recount scripts |
@@ -80,6 +103,16 @@ Run `. .\.venv\Scripts\Activate.ps1` in PowerShell to use the environment for th
 ### Locked evaluation and pair-only acceptance
 
 We read one row per source pair in each CA2/FI2 group. The arrays `G2_ids` and `G2_score` hold the two proposed IDs and scores. `G2_out` holds the accepted IDs. An ID of −1 marks an empty slot. We calculate each group's second-largest score among erroneous proposals, take the maximum of the four group cutoffs, and apply a strict `score > cutoff` rule. We then count the correct pairs and wrongly attributed queries on FI2. For the pair-only control, we assign the smaller of the two independent logits to both IDs and repeat calibration without retraining. [Locked recount](recount.py) · [Control replay](recount_controls.py)
+
+### Reconstruct the processing comparisons in Table 7
+
+We use the numerical archive only. Under `work_followup/ss_overlap_followup_v1/`, we join `data/sealed/queries/queries_FI2_G2.npz` to `evaluation/predictions/FI2_*.npz` by the recorded row order. We compare the two sorted accepted IDs in `G2_out` with the sorted targets `id1` and `id2`. For λ=0, we align `controls/c6/fi2_outcomes.npz` by `G2_pair` and use `R_LS_dev_G2_exact`. We compare each joint judge with the independent judge at the same seed and with both least-squares baselines.
+
+- We group rows by `t` in the order unprocessed, JPEG 80, JPEG 50 and half-scale resize (0–3). The paired difference in percentage points is `100 * (joint_only - comparator_only) / n`. We divide each exact count by the same stratum size to obtain its rate.
+- Within each group we draw 20,000 bootstrap samples of size `n` with replacement. We use PyTorch 2.11 with CUDA 12.8, one CUDA generator per condition seeded with `20261218 + t`, and batches of 400 rows of `torch.randint(n, (400, n), device="cuda", generator=g)`. We share the draws across rules and seeds, retaining the original pair order within each condition. We use linear interpolation at the 2.5th and 97.5th percentiles of the resampled differences.
+- These pointwise intervals condition on the fitted weights and cutoffs. We leave both interval fields empty when the data contain no discordant pairs. Resampling CA2 instead measures cutoff sensitivity at fixed FI2 scores. We cannot infer uncertainty across future training runs from either calculation.
+
+We provide the [Table 7 CSV](tables/fi2_processing_contrasts.csv) alongside the versioned archives. The two version 2 ZIPs retain their original contents.
 
 ### Bootstrap replay for Appendix B.2
 
