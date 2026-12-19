@@ -2,7 +2,7 @@
 
 We ask how often we can identify both contributors to a fully overlapped blend of two independently watermarked images while keeping the false-attribution rate (FAR) within 0.1% in each query group. We use a frozen 48-bit Stable Signature extractor and 1,024 registered keys.
 
-[Download the reproducibility ZIP](reproducibility/Stable_Signature_reproducibility.zip) · [Versioned ZIP](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/jisa-repro-v1/reproducibility/Stable_Signature_reproducibility.zip) · [SHA-256 manifest](SHA256SUMS)
+[Download the reproducibility ZIP](reproducibility/Stable_Signature_reproducibility.zip) · [Versioned ZIP](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/jisa-repro-v2/reproducibility/Stable_Signature_reproducibility.zip) · [SHA-256 manifest](SHA256SUMS)
 
 ![Experimental workflow from the manuscript](figures/figure_01_workflow.png)
 
@@ -49,23 +49,62 @@ We observed a trade-off between recovering the full pair and obtaining a correct
 
 We use four FAR adjustment families on the stored records. The locked analysis uses 104 group bounds. The feature, list-size, penalty and training sweeps use 29 configurations × 4 groups. The pair-only control uses 104 locked bounds plus 12 new group-by-seed bounds. The G2-selected comparison uses 104 plus four. We keep the pointwise bounds in the condition CSV separate from these adjustments.
 
-## 4. Recompute the figures in the results table
+## 4. Set up the replay environment
 
-We use Python 3.10 or later for the recount. Extract the ZIP and run the commands from its root.
+We provide two ZIPs. The numerical archive contains scores, target IDs, published outcomes, scripts and their SHA-256 manifest. The feature archive adds the original 48-dimensional feature arrays, the study's test keybook, and the frozen primary judge weights for rerunning inference. Use the same extraction directory for both archives.
 
-```sh
-python -m pip install -r requirements.txt
-python recount.py
-python recount_controls.py
-python recount_fi2a.py
+- [Version 2 numerical archive](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/jisa-repro-v2/reproducibility/Stable_Signature_reproducibility.zip)
+- [Version 2 feature and weight archive](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/jisa-repro-v2/reproducibility/Stable_Signature_feature_inputs.zip)
+- [Archive layout, formats and SHA-256 checksums](reproducibility/)
+
+In Windows PowerShell, from a directory containing the downloaded archives:
+
+```powershell
+Expand-Archive -LiteralPath .\Stable_Signature_reproducibility.zip -DestinationPath .\stable-signature-replay
+Set-Location .\stable-signature-replay
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-- [recount.py](recount.py) checks the archive hashes and recomputes 27 cutoffs, 104 locked FAR bounds, and the paired H1-F and C6-F counts.
-- [recount_controls.py](recount_controls.py) recomputes the pair-only CA2 cutoffs and FI2 outcomes, checks the saved G2 penalty selection, and recounts the paired FI2 effects and FAR bounds.
-- [recount_fi2a.py](recount_fi2a.py) recomputes the paired mean Brier contrast. We use `python recount_fi2a.py --bootstrap-cuda` to replay the recorded 20,000 draws with PyTorch 2.11 and CUDA 12.8.
+Run `. .\.venv\Scripts\Activate.ps1` in PowerShell to use the environment for the remaining commands. You can also invoke `.\.venv\Scripts\python.exe` directly. The numerical replays require Python 3.10 or newer and NumPy.
 
-We provide numerical replay from stored scores and outcomes. Creating the full image corpus and scoring new queries require the original captions, model checkpoints, and study environment.
+## 5. Replay each analysis
 
-## Related study
+| Analysis | Command from the extracted directory | Expected result |
+| --- | --- | --- |
+| Locked H1-F and C6-F | `python recount.py` | 27 CA2 cutoffs and 104 simultaneous FI2 FAR bounds. Primary G2 recovery 2,241 joint, 84 independent, and 840 for the locked baseline (λ=0.20). |
+| Pair-only H1-F control | `python recount_controls.py` | Recalibrated independent cutoff 4.613638 at seed 11. Recovery 124 versus 2,241 joint. |
+| G2-selected C6-F control | `python recount_controls.py` | Selection λ=0 from the stored grid, recovery 1,632, and joint gains +1.218, +1.550, −0.180 points at seeds 11, 22 and 33. |
+| Appendix B.2 Brier contrast | `python recount_fi2a.py` | 50,000 paired losses, −7.116% relative change, recorded interval [−12.231%, −2.235%]. |
 
-We also archive recorded scores and figures for our dual-source image fingerprint verification study. [Dual-Source Fingerprint Verification repository](https://github.com/Michael-John-73/dsfai)
+### Locked evaluation and pair-only acceptance
+
+We read one row per source pair in each CA2/FI2 group. The arrays `G2_ids` and `G2_score` hold the two proposed IDs and scores. `G2_out` holds the accepted IDs. An ID of −1 marks an empty slot. We calculate each group's second-largest score among erroneous proposals, take the maximum of the four group cutoffs, and apply a strict `score > cutoff` rule. We then count the correct pairs and wrongly attributed queries on FI2. For the pair-only control, we assign the smaller of the two independent logits to both IDs and repeat calibration without retraining. [Locked recount](recount.py) · [Control replay](recount_controls.py)
+
+### Bootstrap replay for Appendix B.2
+
+We compare the mean Brier loss over source pairs for the baseline and expanded explanations. The default command recalculates the losses from the saved per-pair values and reports the stored interval and p-value. With a CUDA-enabled PyTorch 2.11 installation for CUDA 12.8, we replay the recorded 20,000 percentile and studentized bootstrap draws:
+
+```powershell
+python recount_fi2a.py --bootstrap-cuda
+```
+
+We obtain the replayed p-value 0.004299785. [Appendix B.2 code](recount_fi2a.py) · [Recorded result](records/fi2a_contrast.json)
+
+## 6. Rerun scoring from features on CUDA
+
+We used PyTorch 2.11 with CUDA 12.8. Install the CUDA-enabled build in the same Python environment. Confirm `torch.cuda.is_available()` returns `True`. After downloading the feature archive, extract it into the directory holding `recount.py`. For example, when the ZIP is in the parent directory:
+
+```powershell
+Expand-Archive -LiteralPath ..\Stable_Signature_feature_inputs.zip -DestinationPath .
+python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"
+python score_primary_features.py --output replay_outputs/primary_features.json
+python select_c6_penalty.py --output replay_outputs/c6_from_features
+```
+
+- [score_primary_features.py](score_primary_features.py) rebuilds the top-32 candidate list, applies the frozen seed-11 joint and independent weights and the locked least-squares rule, recalibrates on CA2, and scores FI2. It writes group FAR and G2 recovery to `primary_features.json`.
+- [select_c6_penalty.py](select_c6_penalty.py) scores the 23-candidate λ grid on CA2 and DV-G2 features, screens the candidates on the reserved CA2 half, ranks by DV-G2 recovery at the full-CA2 cutoff, and saves `selection_lock.json` before evaluating the chosen λ on FI2. It writes `development.json`, `ca2_partition.npz`, `fi2_outcomes.npz` and `results.json` under the new output directory. The archived joint outputs provide the three seed comparisons. We expect λ=0 and 1,632 FI2 exact recoveries.
+- The scoring modules implement the registered key lookup, candidate packing, independent and joint judges, and the residual-based least-squares decision. [Scoring source](scoring/)
+
+Use a new output path for each run. For a run from image pixels, we generated 512×512 Stable Diffusion 2.1 base images with 50 DDIM steps and guidance scale 3.0, used one Stable Signature fine-tuned decoder per key, blended each pair before post-processing, and then extracted the 48-dimensional feature vector. The released execution starts at saved scores or saved features. Pixel regeneration and decoder training require the original caption manifests, image corpus and checkpoints.
