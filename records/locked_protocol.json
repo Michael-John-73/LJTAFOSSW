@@ -1,0 +1,1257 @@
+{
+  "design_id": "ss_overlap_followup_v1",
+  "design_version": "2026-12-08",
+  "run_id": "ss_overlap_followup_v1",
+  "base_protocol": "hypothesis_rev4_design_v2_20261023",
+  "instruction_doc": "C1-C6_실패원인_및_후속실험_AI코딩지시서.md",
+  "followup_config_sha": "8b11d27690fd18e7866154201f1d6df6a6bdf141a2f9bba84e4fe0ca64a02218",
+  "old_study_config_hash": "24129e8f1df0b16bedff2af0b71ad9f87c07312395ac3c32f2e2893b3989f1ac",
+  "old_inputs_sha": "fbf9090b261b36c12a5ac1b6eef5f096e71eb14d651cba01fe878d473861613f",
+  "code_sha": {
+    "ss_followup/__init__.py": "86d2fb1dcea868ca5610d81a2ac2bb6726557f5bde810412d995fa87de5a4594",
+    "ss_followup/__main__.py": "66927d83f6e1cbff03114fe12f488639e23f9f8f96a8917b17c882f395935c5c",
+    "ss_followup/acceptor.py": "7b372085631a9d1862ab2578797adae5be64817fd90f8d52335a1817955f7142",
+    "ss_followup/alt.py": "2114de5718bf601f349a490443c86af6319608e0a9f92a91065234645c1dbbe8",
+    "ss_followup/calib.py": "00fcf8e0019a067bd0ea566cd09c0f674d27568cdba5cb8f11dba5e92207bbd9",
+    "ss_followup/cells.py": "4090967fedc544d9c96251e1be6c005a31e69fc0785d9040c68aa7c63cce70cf",
+    "ss_followup/common.py": "629d67a1e3aa90b44e9a2a3b3460f419af7c25edf0375ee646357894b65d07f9",
+    "ss_followup/data.py": "ae973c0c1d48f79fc0ae00e88829435661ac168531838f475f425f19ff4db2f9",
+    "ss_followup/devdiag.py": "9ff7acd943b6951297a33347b4f47a0c1e0bfbe8881bdf810119b3e3d9258b03",
+    "ss_followup/diagnostics.py": "b338e5929b8a272d36e5b0c056baed18bfa12fc55622a6bd4f5a86d69dfacafe",
+    "ss_followup/evaluate.py": "a6d33e1910399fc355e3400b9e7de5db9cdaea9c3b752fcebc20dd48da134d57",
+    "ss_followup/featds.py": "de587e26072391a278c549cf160516f6f8d350bd5aca549b7172fc13d55b8576",
+    "ss_followup/h2f.py": "0d7142cb4a054744143e6ef006025806843638ee76e5a82af8b4670120b6ee91",
+    "ss_followup/historical.py": "cabcbf98de9421789aef0ba6eeaeaba60736216d9f2bec5c49971be908003989",
+    "ss_followup/legacy.py": "fa39f589fe1006ebfd38d3b294d0d2358cd405c275f27f296dafbe4c4fbbc0c2",
+    "ss_followup/protocol.py": "4c2e9549d824ef31ea40b664fa5541ea29e6efa39e350c71fb41410f1fd770d0",
+    "ss_followup/report.py": "effe26cdb7a82be78b50550eddc7ee355f91336a4fdc406680e6718892a9a6ba",
+    "prc_ss/__init__.py": "8168c5454e29f26faa2d4694d640dfb5d8b5e0477783d008154f922b17e87d61",
+    "prc_ss/calibrate.py": "abcda87118b877aca2aa83b3460c2b4b172252559b20ef5552c6ea250f24e802",
+    "prc_ss/cands.py": "c5abed076cd33d01ebbc88ce6b40614e01f50fd5d6a04d244fa6e05446939ff3",
+    "prc_ss/config.py": "b7d01d7382b24a26ee31a720b4687ddf13cb5a857fa8f75872ce18ebc48fed39",
+    "prc_ss/extract.py": "7813d9b4325af84b1e71ea20988435a3d9f00baca7d46d7fa89afa1dc19f9b09",
+    "prc_ss/gpu.py": "13e4b413eb8503841fbb212a6c28ac3533a136e152c2abff86be4dc46e3f96a7",
+    "prc_ss/h2.py": "062bdc3249556c5c022406ab4d2da3aefe21045da3f2b34789b79f04b66ce1ec",
+    "prc_ss/judges.py": "1c14114545b77fa692d6ac32e3e5667dfcffe87b4dbe84dd599076396ca29ec9",
+    "prc_ss/live.py": "889680ba5661066a9bcd1ebef9224043282cb118d8b2b863aff1a9350ad5d901",
+    "prc_ss/manifests.py": "75d0d31e220bd4f351e3f86061cebbda1e2acde917b2f73b7caab3457f0a6cca",
+    "prc_ss/methods.py": "fba9b1a6cc72e66d473898fd538b7b7d5ab17c0543c1b9f5930fc0853461aae4",
+    "prc_ss/metrics.py": "89aa40cf54b4148ca3d81a11d360b32f548e5d38ba2bce5d9df3cce6c58e8f1d",
+    "prc_ss/progress.py": "21aabc96025a642bca3f2f4556e99cd5742906015167f36e9dce9a6d48649b04",
+    "prc_ss/sd_gen.py": "88672a21f9c98036749f6348474491669181b88ab1f295051dc137724ec54e62",
+    "prc_ss/ss_official.py": "2adbd603f7f7989a27bd61e580221a334a20930a5e12340590ca52909dc0f861",
+    "prc_ss/state.py": "065d6c9925b45a0c902fe0c27d50f0aa4429fda0687c6dabad9b6d576abe046f",
+    "prc_ss/stats.py": "f9442ece8d789ce823b6c816918cbdad5985b2890040cd5db24c52cd964e0312",
+    "prc_ss/train.py": "e1dd1cce210cf6bd9f94950f300ba368daf5ef6ab969c394ede22c1eab057cdc",
+    "prc_ss/transforms.py": "d83d78ea6aabcdcdee780d8cc3b1f06088f6bfcec6e07b143e79780044857b73",
+    "configs/followup.json": "8b11d27690fd18e7866154201f1d6df6a6bdf141a2f9bba84e4fe0ca64a02218"
+  },
+  "seeds": {
+    "split": 80401,
+    "synth": 80402,
+    "bootstrap": 80403,
+    "dev_half": 80404,
+    "alt": 80405,
+    "model_seeds": [
+      11,
+      22,
+      33
+    ],
+    "primary_model_seed": 11
+  },
+  "old_model_seeds": [
+    11,
+    22,
+    33
+  ],
+  "splits": {
+    "CA2": 40000,
+    "FI2": 50000,
+    "H2d2": 12000,
+    "H2f2": 12000
+  },
+  "groups": {
+    "G0": "unmarked: subtype A single D0(a); subtype B D0(a)+D0(b) mix (ids -1)",
+    "G1": "one registered source: subtype A ka(a)+D0(b), w1=alpha; subtype B single ka(a), w1=1",
+    "G2": "two different registered sources: ka(a)+kb(b), w1=alpha, w2=1-alpha",
+    "G3": "unregistered included: subtype A ka(a)+U(b), id2=-1; subtype B U(a)+U(b), ids -1"
+  },
+  "main_conditions": [
+    {
+      "cond_id": 0,
+      "alpha": 0.2,
+      "T": "none"
+    },
+    {
+      "cond_id": 1,
+      "alpha": 0.35,
+      "T": "none"
+    },
+    {
+      "cond_id": 2,
+      "alpha": 0.5,
+      "T": "none"
+    },
+    {
+      "cond_id": 3,
+      "alpha": 0.65,
+      "T": "none"
+    },
+    {
+      "cond_id": 4,
+      "alpha": 0.8,
+      "T": "none"
+    },
+    {
+      "cond_id": 5,
+      "alpha": 0.2,
+      "T": "jpeg80"
+    },
+    {
+      "cond_id": 6,
+      "alpha": 0.35,
+      "T": "jpeg80"
+    },
+    {
+      "cond_id": 7,
+      "alpha": 0.5,
+      "T": "jpeg80"
+    },
+    {
+      "cond_id": 8,
+      "alpha": 0.65,
+      "T": "jpeg80"
+    },
+    {
+      "cond_id": 9,
+      "alpha": 0.8,
+      "T": "jpeg80"
+    },
+    {
+      "cond_id": 10,
+      "alpha": 0.2,
+      "T": "jpeg50"
+    },
+    {
+      "cond_id": 11,
+      "alpha": 0.35,
+      "T": "jpeg50"
+    },
+    {
+      "cond_id": 12,
+      "alpha": 0.5,
+      "T": "jpeg50"
+    },
+    {
+      "cond_id": 13,
+      "alpha": 0.65,
+      "T": "jpeg50"
+    },
+    {
+      "cond_id": 14,
+      "alpha": 0.8,
+      "T": "jpeg50"
+    },
+    {
+      "cond_id": 15,
+      "alpha": 0.2,
+      "T": "resize05"
+    },
+    {
+      "cond_id": 16,
+      "alpha": 0.35,
+      "T": "resize05"
+    },
+    {
+      "cond_id": 17,
+      "alpha": 0.5,
+      "T": "resize05"
+    },
+    {
+      "cond_id": 18,
+      "alpha": 0.65,
+      "T": "resize05"
+    },
+    {
+      "cond_id": 19,
+      "alpha": 0.8,
+      "T": "resize05"
+    }
+  ],
+  "main_conditions_sha": "9babbc26405901a72b1c88d7026704b35bc45d6bfb05daf1ee0d02f51356f4ca",
+  "h2_conditions": [
+    {
+      "cond_id": 0,
+      "alpha": 0.05,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 1,
+      "alpha": 0.1,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 2,
+      "alpha": 0.15,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 3,
+      "alpha": 0.2,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 4,
+      "alpha": 0.25,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 5,
+      "alpha": 0.3,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 6,
+      "alpha": 0.35,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 7,
+      "alpha": 0.4,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 8,
+      "alpha": 0.45,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 9,
+      "alpha": 0.5,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 10,
+      "alpha": 0.55,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 11,
+      "alpha": 0.6,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 12,
+      "alpha": 0.65,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 13,
+      "alpha": 0.7,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 14,
+      "alpha": 0.75,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 15,
+      "alpha": 0.8,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 16,
+      "alpha": 0.85,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 17,
+      "alpha": 0.9,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 18,
+      "alpha": 0.95,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 19,
+      "alpha": 0.05,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 20,
+      "alpha": 0.1,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 21,
+      "alpha": 0.15,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 22,
+      "alpha": 0.2,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 23,
+      "alpha": 0.25,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 24,
+      "alpha": 0.3,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 25,
+      "alpha": 0.35,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 26,
+      "alpha": 0.4,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 27,
+      "alpha": 0.45,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 28,
+      "alpha": 0.5,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 29,
+      "alpha": 0.55,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 30,
+      "alpha": 0.6,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 31,
+      "alpha": 0.65,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 32,
+      "alpha": 0.7,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 33,
+      "alpha": 0.75,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 34,
+      "alpha": 0.8,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 35,
+      "alpha": 0.85,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 36,
+      "alpha": 0.9,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 37,
+      "alpha": 0.95,
+      "T": "resize05_jpeg50"
+    }
+  ],
+  "h2_conditions_sha": "671ab286784ac2695b5de05c859a82ba96586aa00c416a72c6285d2c7b78972d",
+  "condition_assignment": "per pair and group: condition = H mod 20, subtype = H mod 2 (independent, SHA-256 of synth seed, split, group, pair)",
+  "keybook": {
+    "registered": 1024,
+    "unregistered": 128,
+    "bits": 48,
+    "unregistered_block_of": {
+      "CA2": "CA",
+      "FI2": "FI"
+    }
+  },
+  "generation_inherited": {
+    "generation": {
+      "resolution": 512,
+      "guidance_scale": 3.0,
+      "steps": 50,
+      "scheduler": "DDIM",
+      "latent_scaling_factor": 0.18215,
+      "e0_prompts": 64
+    },
+    "ss_official": {
+      "batch_size": 4,
+      "img_size": 256,
+      "loss_i": "watson-vgg",
+      "loss_w": "bce",
+      "lambda_i": 0.2,
+      "lambda_w": 1.0,
+      "optimizer": "AdamW,lr=5e-4",
+      "steps": 100,
+      "warmup_steps": 20,
+      "num_bits": 48,
+      "log_freq": 10,
+      "save_img_freq": 1000,
+      "train_images": 500,
+      "val_images": 1000,
+      "official_val_keys": 16,
+      "light_val_images": 64
+    },
+    "extractor": "dec_48b_whit.torchscript.pt",
+    "sd_ckpt": "v2-1_512-ema-pruned.ckpt"
+  },
+  "candidates_L": 32,
+  "rls_lambda": 0.2,
+  "a4": {
+    "lambda": 0.2,
+    "eps": 1e-12,
+    "cells": [
+      "A4_hard_add",
+      "A4_hard_joint",
+      "A4_soft_add",
+      "A4_soft_joint"
+    ]
+  },
+  "calibration": {
+    "target_rate": 0.001,
+    "design_p": 0.0003,
+    "family_size": 104,
+    "alpha": 0.05,
+    "expected_ca2_max_errors": 1,
+    "expected_fi2_max_errors": 27,
+    "descriptive_configs": [
+      "R_corr"
+    ],
+    "configs": [
+      "I_s11",
+      "I_s22",
+      "I_s33",
+      "I_cap_s11",
+      "I_cap_s22",
+      "I_cap_s33",
+      "J_s11",
+      "J_s22",
+      "J_s33",
+      "J_0_s11",
+      "J_0_s22",
+      "J_0_s33",
+      "J_sep_s11",
+      "J_sep_s22",
+      "J_sep_s33",
+      "J_plain48_s11",
+      "J_plain48_s22",
+      "J_plain48_s33",
+      "J_plain64_s11",
+      "J_plain64_s22",
+      "J_plain64_s33",
+      "R_LS",
+      "A4_hard_add",
+      "A4_hard_joint",
+      "A4_soft_add",
+      "A4_soft_joint"
+    ],
+    "family": [
+      {
+        "config": "I_s11",
+        "group": "G0"
+      },
+      {
+        "config": "I_s11",
+        "group": "G1"
+      },
+      {
+        "config": "I_s11",
+        "group": "G2"
+      },
+      {
+        "config": "I_s11",
+        "group": "G3"
+      },
+      {
+        "config": "I_s22",
+        "group": "G0"
+      },
+      {
+        "config": "I_s22",
+        "group": "G1"
+      },
+      {
+        "config": "I_s22",
+        "group": "G2"
+      },
+      {
+        "config": "I_s22",
+        "group": "G3"
+      },
+      {
+        "config": "I_s33",
+        "group": "G0"
+      },
+      {
+        "config": "I_s33",
+        "group": "G1"
+      },
+      {
+        "config": "I_s33",
+        "group": "G2"
+      },
+      {
+        "config": "I_s33",
+        "group": "G3"
+      },
+      {
+        "config": "I_cap_s11",
+        "group": "G0"
+      },
+      {
+        "config": "I_cap_s11",
+        "group": "G1"
+      },
+      {
+        "config": "I_cap_s11",
+        "group": "G2"
+      },
+      {
+        "config": "I_cap_s11",
+        "group": "G3"
+      },
+      {
+        "config": "I_cap_s22",
+        "group": "G0"
+      },
+      {
+        "config": "I_cap_s22",
+        "group": "G1"
+      },
+      {
+        "config": "I_cap_s22",
+        "group": "G2"
+      },
+      {
+        "config": "I_cap_s22",
+        "group": "G3"
+      },
+      {
+        "config": "I_cap_s33",
+        "group": "G0"
+      },
+      {
+        "config": "I_cap_s33",
+        "group": "G1"
+      },
+      {
+        "config": "I_cap_s33",
+        "group": "G2"
+      },
+      {
+        "config": "I_cap_s33",
+        "group": "G3"
+      },
+      {
+        "config": "J_s11",
+        "group": "G0"
+      },
+      {
+        "config": "J_s11",
+        "group": "G1"
+      },
+      {
+        "config": "J_s11",
+        "group": "G2"
+      },
+      {
+        "config": "J_s11",
+        "group": "G3"
+      },
+      {
+        "config": "J_s22",
+        "group": "G0"
+      },
+      {
+        "config": "J_s22",
+        "group": "G1"
+      },
+      {
+        "config": "J_s22",
+        "group": "G2"
+      },
+      {
+        "config": "J_s22",
+        "group": "G3"
+      },
+      {
+        "config": "J_s33",
+        "group": "G0"
+      },
+      {
+        "config": "J_s33",
+        "group": "G1"
+      },
+      {
+        "config": "J_s33",
+        "group": "G2"
+      },
+      {
+        "config": "J_s33",
+        "group": "G3"
+      },
+      {
+        "config": "J_0_s11",
+        "group": "G0"
+      },
+      {
+        "config": "J_0_s11",
+        "group": "G1"
+      },
+      {
+        "config": "J_0_s11",
+        "group": "G2"
+      },
+      {
+        "config": "J_0_s11",
+        "group": "G3"
+      },
+      {
+        "config": "J_0_s22",
+        "group": "G0"
+      },
+      {
+        "config": "J_0_s22",
+        "group": "G1"
+      },
+      {
+        "config": "J_0_s22",
+        "group": "G2"
+      },
+      {
+        "config": "J_0_s22",
+        "group": "G3"
+      },
+      {
+        "config": "J_0_s33",
+        "group": "G0"
+      },
+      {
+        "config": "J_0_s33",
+        "group": "G1"
+      },
+      {
+        "config": "J_0_s33",
+        "group": "G2"
+      },
+      {
+        "config": "J_0_s33",
+        "group": "G3"
+      },
+      {
+        "config": "J_sep_s11",
+        "group": "G0"
+      },
+      {
+        "config": "J_sep_s11",
+        "group": "G1"
+      },
+      {
+        "config": "J_sep_s11",
+        "group": "G2"
+      },
+      {
+        "config": "J_sep_s11",
+        "group": "G3"
+      },
+      {
+        "config": "J_sep_s22",
+        "group": "G0"
+      },
+      {
+        "config": "J_sep_s22",
+        "group": "G1"
+      },
+      {
+        "config": "J_sep_s22",
+        "group": "G2"
+      },
+      {
+        "config": "J_sep_s22",
+        "group": "G3"
+      },
+      {
+        "config": "J_sep_s33",
+        "group": "G0"
+      },
+      {
+        "config": "J_sep_s33",
+        "group": "G1"
+      },
+      {
+        "config": "J_sep_s33",
+        "group": "G2"
+      },
+      {
+        "config": "J_sep_s33",
+        "group": "G3"
+      },
+      {
+        "config": "J_plain48_s11",
+        "group": "G0"
+      },
+      {
+        "config": "J_plain48_s11",
+        "group": "G1"
+      },
+      {
+        "config": "J_plain48_s11",
+        "group": "G2"
+      },
+      {
+        "config": "J_plain48_s11",
+        "group": "G3"
+      },
+      {
+        "config": "J_plain48_s22",
+        "group": "G0"
+      },
+      {
+        "config": "J_plain48_s22",
+        "group": "G1"
+      },
+      {
+        "config": "J_plain48_s22",
+        "group": "G2"
+      },
+      {
+        "config": "J_plain48_s22",
+        "group": "G3"
+      },
+      {
+        "config": "J_plain48_s33",
+        "group": "G0"
+      },
+      {
+        "config": "J_plain48_s33",
+        "group": "G1"
+      },
+      {
+        "config": "J_plain48_s33",
+        "group": "G2"
+      },
+      {
+        "config": "J_plain48_s33",
+        "group": "G3"
+      },
+      {
+        "config": "J_plain64_s11",
+        "group": "G0"
+      },
+      {
+        "config": "J_plain64_s11",
+        "group": "G1"
+      },
+      {
+        "config": "J_plain64_s11",
+        "group": "G2"
+      },
+      {
+        "config": "J_plain64_s11",
+        "group": "G3"
+      },
+      {
+        "config": "J_plain64_s22",
+        "group": "G0"
+      },
+      {
+        "config": "J_plain64_s22",
+        "group": "G1"
+      },
+      {
+        "config": "J_plain64_s22",
+        "group": "G2"
+      },
+      {
+        "config": "J_plain64_s22",
+        "group": "G3"
+      },
+      {
+        "config": "J_plain64_s33",
+        "group": "G0"
+      },
+      {
+        "config": "J_plain64_s33",
+        "group": "G1"
+      },
+      {
+        "config": "J_plain64_s33",
+        "group": "G2"
+      },
+      {
+        "config": "J_plain64_s33",
+        "group": "G3"
+      },
+      {
+        "config": "R_LS",
+        "group": "G0"
+      },
+      {
+        "config": "R_LS",
+        "group": "G1"
+      },
+      {
+        "config": "R_LS",
+        "group": "G2"
+      },
+      {
+        "config": "R_LS",
+        "group": "G3"
+      },
+      {
+        "config": "A4_hard_add",
+        "group": "G0"
+      },
+      {
+        "config": "A4_hard_add",
+        "group": "G1"
+      },
+      {
+        "config": "A4_hard_add",
+        "group": "G2"
+      },
+      {
+        "config": "A4_hard_add",
+        "group": "G3"
+      },
+      {
+        "config": "A4_hard_joint",
+        "group": "G0"
+      },
+      {
+        "config": "A4_hard_joint",
+        "group": "G1"
+      },
+      {
+        "config": "A4_hard_joint",
+        "group": "G2"
+      },
+      {
+        "config": "A4_hard_joint",
+        "group": "G3"
+      },
+      {
+        "config": "A4_soft_add",
+        "group": "G0"
+      },
+      {
+        "config": "A4_soft_add",
+        "group": "G1"
+      },
+      {
+        "config": "A4_soft_add",
+        "group": "G2"
+      },
+      {
+        "config": "A4_soft_add",
+        "group": "G3"
+      },
+      {
+        "config": "A4_soft_joint",
+        "group": "G0"
+      },
+      {
+        "config": "A4_soft_joint",
+        "group": "G1"
+      },
+      {
+        "config": "A4_soft_joint",
+        "group": "G2"
+      },
+      {
+        "config": "A4_soft_joint",
+        "group": "G3"
+      }
+    ],
+    "rule": "per config one tau shared by 4 groups; per group 2nd largest finite wrong score (max_err=1); tau = max over groups; accept iff score > tau",
+    "descriptive_only": [
+      "R_corr"
+    ]
+  },
+  "effects": {
+    "family": [
+      "H1-F",
+      "C1-F",
+      "C2-F",
+      "C3-F",
+      "C4-F",
+      "C5-F",
+      "C6-F",
+      "H2-F"
+    ],
+    "holm_alpha": 0.05,
+    "bootstrap": 20000,
+    "flops_tolerance": 0.1,
+    "target_margin_pp": 5.0,
+    "capacity_ratio": [
+      1.0,
+      1.05
+    ],
+    "grad_flops_match_tol": 0.01
+  },
+  "contrasts": {
+    "H1-F": {
+      "experimental": "J",
+      "control": "I",
+      "primary": [
+        "J_s11",
+        "I_s11"
+      ],
+      "replication": {
+        "22": [
+          "J_s22",
+          "I_s22"
+        ],
+        "33": [
+          "J_s33",
+          "I_s33"
+        ]
+      },
+      "denominator": "FI2 G2, 50000 pairs, one query per pair",
+      "outcome": "binary full recovery (hold and candidate miss count as failure)",
+      "test": "two-sided exact McNemar; paired bootstrap 95% CI (20000 resamples)",
+      "far_condition": "both methods, all seeds, all 4 groups: one-sided CP upper <= target (R_LS counted once)",
+      "extra": {
+        "flops_increase_max": 0.1,
+        "target_margin_pp_reported_separately": 5.0
+      }
+    },
+    "C1-F": {
+      "experimental": "J",
+      "control": "I_cap",
+      "primary": [
+        "J_s11",
+        "I_cap_s11"
+      ],
+      "replication": {
+        "22": [
+          "J_s22",
+          "I_cap_s22"
+        ],
+        "33": [
+          "J_s33",
+          "I_cap_s33"
+        ]
+      },
+      "denominator": "FI2 G2, 50000 pairs, one query per pair",
+      "outcome": "binary full recovery (hold and candidate miss count as failure)",
+      "test": "two-sided exact McNemar; paired bootstrap 95% CI (20000 resamples)",
+      "far_condition": "both methods, all seeds, all 4 groups: one-sided CP upper <= target (R_LS counted once)",
+      "extra": {
+        "capacity_ratio": [
+          1.0,
+          1.05
+        ],
+        "ratio": "N_Icap/N_J"
+      }
+    },
+    "C2-F": {
+      "experimental": "J_0",
+      "control": "J_sep",
+      "primary": [
+        "J_0_s11",
+        "J_sep_s11"
+      ],
+      "replication": {
+        "22": [
+          "J_0_s22",
+          "J_sep_s22"
+        ],
+        "33": [
+          "J_0_s33",
+          "J_sep_s33"
+        ]
+      },
+      "denominator": "FI2 G2, 50000 pairs, one query per pair",
+      "outcome": "binary full recovery (hold and candidate miss count as failure)",
+      "test": "two-sided exact McNemar; paired bootstrap 95% CI (20000 resamples)",
+      "far_condition": "both methods, all seeds, all 4 groups: one-sided CP upper <= target (R_LS counted once)",
+      "extra": {
+        "capacity_ratio": [
+          1.0,
+          1.05
+        ],
+        "ratio": "N_Jsep/N_J0"
+      }
+    },
+    "C3-F": {
+      "experimental": "J",
+      "control": "J_0",
+      "primary": [
+        "J_s11",
+        "J_0_s11"
+      ],
+      "replication": {
+        "22": [
+          "J_s22",
+          "J_0_s22"
+        ],
+        "33": [
+          "J_s33",
+          "J_0_s33"
+        ]
+      },
+      "denominator": "FI2 G2, 50000 pairs, one query per pair",
+      "outcome": "binary full recovery (hold and candidate miss count as failure)",
+      "test": "two-sided exact McNemar; paired bootstrap 95% CI (20000 resamples)",
+      "far_condition": "both methods, all seeds, all 4 groups: one-sided CP upper <= target (R_LS counted once)"
+    },
+    "C4-F": {
+      "experimental": "J",
+      "control": "J_plain48",
+      "primary": [
+        "J_s11",
+        "J_plain48_s11"
+      ],
+      "replication": {
+        "22": [
+          "J_s22",
+          "J_plain48_s22"
+        ],
+        "33": [
+          "J_s33",
+          "J_plain48_s33"
+        ]
+      },
+      "denominator": "FI2 G2, 50000 pairs, one query per pair",
+      "outcome": "binary full recovery (hold and candidate miss count as failure)",
+      "test": "two-sided exact McNemar; paired bootstrap 95% CI (20000 resamples)",
+      "far_condition": "both methods, all seeds, all 4 groups: one-sided CP upper <= target (R_LS counted once)",
+      "extra": {
+        "record": "identical unique-sample exposure (48/step)"
+      }
+    },
+    "C5-F": {
+      "experimental": "J",
+      "control": "J_plain64",
+      "primary": [
+        "J_s11",
+        "J_plain64_s11"
+      ],
+      "replication": {
+        "22": [
+          "J_s22",
+          "J_plain64_s22"
+        ],
+        "33": [
+          "J_s33",
+          "J_plain64_s33"
+        ]
+      },
+      "denominator": "FI2 G2, 50000 pairs, one query per pair",
+      "outcome": "binary full recovery (hold and candidate miss count as failure)",
+      "test": "two-sided exact McNemar; paired bootstrap 95% CI (20000 resamples)",
+      "far_condition": "both methods, all seeds, all 4 groups: one-sided CP upper <= target (R_LS counted once)",
+      "extra": {
+        "record": "nominal loss terms 64 vs actual backward/FLOPs/time budget",
+        "grad_compute_match_claim_requires_tol": 0.01
+      }
+    },
+    "C6-F": {
+      "experimental": "J",
+      "control": "R_LS",
+      "primary": [
+        "J_s11",
+        "R_LS"
+      ],
+      "replication": {
+        "22": [
+          "J_s22",
+          "R_LS"
+        ],
+        "33": [
+          "J_s33",
+          "R_LS"
+        ]
+      },
+      "denominator": "FI2 G2, 50000 pairs, one query per pair",
+      "outcome": "binary full recovery (hold and candidate miss count as failure)",
+      "test": "two-sided exact McNemar; paired bootstrap 95% CI (20000 resamples)",
+      "far_condition": "both methods, all seeds, all 4 groups: one-sided CP upper <= target (R_LS counted once)"
+    }
+  },
+  "h2f": {
+    "T": [
+      "jpeg35",
+      "resize05_jpeg50"
+    ],
+    "min_success_pairs": 50,
+    "min_failure_pairs": 50,
+    "l2": 1.0,
+    "skill_min": 0.05,
+    "loss_floor": 1e-08,
+    "ece_bins": 10,
+    "ece_max": 0.05,
+    "bootstrap": 20000,
+    "design_pair_success_p": 0.005,
+    "models": {
+      "main": [
+        "B",
+        "B_rho_eps"
+      ],
+      "exploratory": [
+        "B_rho",
+        "B_eps"
+      ]
+    },
+    "event": "J_s11 with its CA2 tau accepts both true IDs",
+    "skill": "1 - L_E/L_B over per-pair mean Brier (38 conditions), pairs equally weighted",
+    "p_value": "two-sided centred studentized paired bootstrap of per-pair loss differences"
+  },
+  "power": {
+    "deltas_pp": [
+      0.5,
+      1.0,
+      5.0
+    ],
+    "alpha": 0.00625,
+    "dev_split": "DV",
+    "dev_group": "G2"
+  },
+  "a5": {
+    "l2_mean_scale": 0.5,
+    "allowed_errors_dev": 0,
+    "newton_iters": 100,
+    "tol": 1e-10
+  },
+  "dev": {
+    "c3_batches": 32,
+    "c3_batch_size": 1024
+  },
+  "alt": {
+    "C3R": {
+      "study_id": "ss_overlap_followup_v1_C3R_dev",
+      "ratio_loss_weight": 0.1,
+      "g_hidden": 32
+    },
+    "C45R": {
+      "study_id": "ss_overlap_followup_v1_C45R_dev",
+      "schedules": [
+        "legacy",
+        "balanced"
+      ],
+      "arms": {
+        "J": "fomaml",
+        "J_plain48": "plain48",
+        "J_plain64": "plain64"
+      },
+      "steps_per_block": 12,
+      "partial_block_rule": "first tasks of the block permutation"
+    }
+  },
+  "design_checks": {
+    "delta": 0.0004807692307692308,
+    "CA2_max_errors_for_design_p": 1,
+    "CA2_expected": 1,
+    "FI2_max_errors_for_target": 27,
+    "FI2_expected": 27,
+    "P_group_pass_given_design_p": 0.9982870877514819,
+    "P_h2_success_pairs_ge_min_given_design": 0.9161271983821883,
+    "note": "design scenarios only; not measured values or family-wide pass probability",
+    "consistent": true
+  },
+  "split_access": {
+    "old_FI": {
+      "stages": {
+        "historical": null
+      },
+      "role": "historical_diagnostic (read-only)"
+    },
+    "old_TR": {
+      "stages": {
+        "dev-controls": null,
+        "alt-c3r": null,
+        "alt-c45r": null
+      },
+      "role": "development (A5 training, C3/C4/C5 diagnostics, alt training)"
+    },
+    "old_DV": {
+      "stages": {
+        "dev-controls": null,
+        "alt-c3r": null,
+        "alt-c45r": null
+      },
+      "role": "development (A5 halves, power scenarios, alt selection)"
+    },
+    "CA2": {
+      "stages": {
+        "make-data": null,
+        "calibrate": null
+      },
+      "role": "tau selection only"
+    },
+    "FI2": {
+      "stages": {
+        "make-data": null,
+        "score": "evaluation_lock.json"
+      },
+      "role": "confirmation; opened once after lock"
+    },
+    "H2d2": {
+      "stages": {
+        "make-data": null,
+        "fit-explainer": "evaluation_lock.json"
+      },
+      "role": "explainer fit and base rate (after J/tau lock)"
+    },
+    "H2f2": {
+      "stages": {
+        "make-data": null,
+        "score-h2": "explainer_lock.json"
+      },
+      "role": "explainer single evaluation after explainer lock"
+    }
+  },
+  "roles": {
+    "historical": "historical_diagnostic (A1-A3 on old FI, A5 on old TR/DV)",
+    "dev-controls": "development only; never selects rules from FI2",
+    "confirmation": "FI2 (H1-F, C1-F..C6-F, FAR bounds), H2f2 (H2-F)",
+    "excluded": "C7 (not re-tested); alt C3-R/C4/5-R are separate study IDs"
+  },
+  "status_vocab": {
+    "stage": [
+      "PLANNED",
+      "BLOCKED",
+      "COMPLETE"
+    ],
+    "hypothesis": [
+      "SUPPORTED",
+      "OPPOSITE",
+      "INCONCLUSIVE",
+      "NOT_ESTIMATED"
+    ]
+  },
+  "row_id": [
+    "run_id",
+    "split",
+    "pair_id",
+    "group",
+    "condition_id"
+  ],
+  "prediction_key": [
+    "run_id",
+    "split",
+    "pair_id",
+    "group",
+    "condition_id",
+    "method",
+    "seed"
+  ]
+}

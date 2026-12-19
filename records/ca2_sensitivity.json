@@ -1,0 +1,312 @@
+{
+  "status": "Post hoc description only. Original thresholds and verdicts remain locked.",
+  "evaluation_lock_sha256": "07c6d3ac8b1e8075c0f353713526a265b425fd303d61e3752e353232df1013cc",
+  "FI2_prediction_index_sha256": "e4adae202c10e5620bb0184666320e55e24d3a498f02e0c4ae0290fb5fff57b3",
+  "generator": "PyTorch 2.11.0+cu128 cuda randint, seed 20261218, chunks of 256",
+  "units": "Counts or fractions. Every label group contributes one row per source pair. Single-source G0/G1 queries are identified separately for ratio and cell strata.",
+  "intervals": "FAR per query uses pointwise one-sided 95% Clopper-Pearson upper limits. Precision uses two-sided 95% Clopper-Pearson intervals among returned pairs in G2. Neither analysis is simultaneous. Original family decisions are independent of these summaries.",
+  "resampling": "2000 ordinary bootstrap samples of 40000 CA2 pairs, sharing each draw across groups and configurations. The replicate tau is the maximum of the four second-largest wrong scores. FI2 scores are held fixed and compared strictly above each tau. Nearest empirical 2.5th, 50th and 97.5th percentiles describe sensitivity only. The resampled upper tail cannot cover scores beyond the observed maximum.",
+  "rules": [
+    {
+      "config": "J_s11",
+      "tau": -0.05021706223487854,
+      "finite_ca2_wrong": {
+        "G0": 1642,
+        "G1": 536,
+        "G2": 556,
+        "G3": 2516
+      },
+      "nonfinite_draws": 0,
+      "tau_quantiles": [
+        -0.054700061678886414,
+        -0.048502180725336075,
+        -0.016356075182557106
+      ],
+      "fi2_exact_count_quantiles": [
+        1662.0,
+        2218.0,
+        2278.0
+      ],
+      "fi2_wrong_count_quantiles": {
+        "G0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "G1": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "G2": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "G3": [
+          0.0,
+          4.0,
+          6.0
+        ]
+      }
+    },
+    {
+      "config": "I_s11",
+      "tau": 5.603255748748779,
+      "finite_ca2_wrong": {
+        "G0": 40000,
+        "G1": 40000,
+        "G2": 36255,
+        "G3": 40000
+      },
+      "nonfinite_draws": 0,
+      "tau_quantiles": [
+        4.926000118255615,
+        5.603255748748779,
+        7.8863043785095215
+      ],
+      "fi2_exact_count_quantiles": [
+        32.0,
+        84.0,
+        104.0
+      ],
+      "fi2_wrong_count_quantiles": {
+        "G0": [
+          0.0,
+          1.0,
+          1.0
+        ],
+        "G1": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "G2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "G3": [
+          0.0,
+          12.0,
+          25.0
+        ]
+      }
+    },
+    {
+      "config": "R_LS",
+      "tau": 0.12344247102737427,
+      "finite_ca2_wrong": {
+        "G0": 17405,
+        "G1": 2994,
+        "G2": 953,
+        "G3": 14529
+      },
+      "nonfinite_draws": 0,
+      "tau_quantiles": [
+        0.1200563907623291,
+        0.12726348638534546,
+        0.14371657371520996
+      ],
+      "fi2_exact_count_quantiles": [
+        606.0,
+        791.0,
+        887.0
+      ],
+      "fi2_wrong_count_quantiles": {
+        "G0": [
+          0.0,
+          2.0,
+          4.0
+        ],
+        "G1": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "G2": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "G3": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "config": "J_s22",
+      "tau": -0.06118515878915787,
+      "finite_ca2_wrong": {
+        "G0": 1821,
+        "G1": 798,
+        "G2": 882,
+        "G3": 1762
+      },
+      "nonfinite_draws": 0,
+      "tau_quantiles": [
+        -0.08198772370815277,
+        -0.026395222172141075,
+        -0.00661744549870491
+      ],
+      "fi2_exact_count_quantiles": [
+        1330.0,
+        1910.0,
+        2590.0
+      ],
+      "fi2_wrong_count_quantiles": {
+        "G0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "G1": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "G2": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "G3": [
+          0.0,
+          0.0,
+          4.0
+        ]
+      }
+    },
+    {
+      "config": "I_s22",
+      "tau": 5.073747158050537,
+      "finite_ca2_wrong": {
+        "G0": 40000,
+        "G1": 40000,
+        "G2": 36200,
+        "G3": 40000
+      },
+      "nonfinite_draws": 0,
+      "tau_quantiles": [
+        4.364476203918457,
+        5.073747158050537,
+        5.320155620574951
+      ],
+      "fi2_exact_count_quantiles": [
+        85.0,
+        92.0,
+        121.0
+      ],
+      "fi2_wrong_count_quantiles": {
+        "G0": [
+          1.0,
+          1.0,
+          2.0
+        ],
+        "G1": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "G2": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "G3": [
+          3.0,
+          4.0,
+          13.0
+        ]
+      }
+    },
+    {
+      "config": "J_s33",
+      "tau": -0.014564664103090763,
+      "finite_ca2_wrong": {
+        "G0": 1243,
+        "G1": 455,
+        "G2": 353,
+        "G3": 1100
+      },
+      "nonfinite_draws": 0,
+      "tau_quantiles": [
+        -0.05945242568850517,
+        -0.014564664103090763,
+        -0.008810074999928474
+      ],
+      "fi2_exact_count_quantiles": [
+        1397.0,
+        1542.0,
+        2174.0
+      ],
+      "fi2_wrong_count_quantiles": {
+        "G0": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "G1": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "G2": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "G3": [
+          0.0,
+          1.0,
+          3.0
+        ]
+      }
+    },
+    {
+      "config": "I_s33",
+      "tau": 5.778526306152344,
+      "finite_ca2_wrong": {
+        "G0": 40000,
+        "G1": 40000,
+        "G2": 36230,
+        "G3": 40000
+      },
+      "nonfinite_draws": 0,
+      "tau_quantiles": [
+        5.06535005569458,
+        5.778526306152344,
+        7.3312458992004395
+      ],
+      "fi2_exact_count_quantiles": [
+        59.0,
+        110.0,
+        147.0
+      ],
+      "fi2_wrong_count_quantiles": {
+        "G0": [
+          0.0,
+          1.0,
+          1.0
+        ],
+        "G1": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "G2": [
+          0.0,
+          2.0,
+          2.0
+        ],
+        "G3": [
+          0.0,
+          3.0,
+          4.0
+        ]
+      }
+    }
+  ]
+}

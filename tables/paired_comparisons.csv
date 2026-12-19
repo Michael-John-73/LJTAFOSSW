@@ -1,0 +1,9 @@
+contrast,analysis,comparison_baseline,seed,g2_pairs,joint_exact,baseline_exact,gain_percentage_points,ci95_lower_percentage_points,ci95_upper_percentage_points
+H1-F,locked,independent judge,11,50000,2241,84,4.314,4.134,4.492
+C6-F,locked,locked baseline (lambda=0.20),11,50000,2241,840,2.802,2.644,2.962
+H1-F,exploratory,pair-only independent judge,11,50000,2241,124,4.234,4.058,4.410
+C6-F,exploratory,G2-selected baseline (lambda=0),11,50000,2241,1632,1.218,1.082,1.354
+H1-F,exploratory,pair-only independent judge,22,50000,2407,164,4.486,4.306,4.668
+C6-F,exploratory,G2-selected baseline (lambda=0),22,50000,2407,1632,1.550,1.404,1.692
+H1-F,exploratory,pair-only independent judge,33,50000,1542,153,2.778,2.632,2.924
+C6-F,exploratory,G2-selected baseline (lambda=0),33,50000,1542,1632,-0.180,-0.306,-0.056

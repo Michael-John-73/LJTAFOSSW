@@ -1,0 +1,50 @@
+{
+  "L_B": 6.308383986028885e-05,
+  "L_E": 6.757265328853645e-05,
+  "abs_improvement": -4.488813428247599e-06,
+  "skill": -0.07115631258637589,
+  "ece_ext": 9.237895079524614e-05,
+  "ece_bins": 10,
+  "n_pairs": 50000,
+  "ci95": [
+    -0.12230774660315263,
+    -0.02235411013036494
+  ],
+  "skill_bootstrap": {
+    "ci95": [
+      -0.12230774660315263,
+      -0.02235411013036494
+    ],
+    "B": 20000,
+    "seed": 2365582283333811195,
+    "degenerate_resamples": 0,
+    "ci_support_withheld": false
+  },
+  "bootstrap_replicates_requested": 20000,
+  "ci_seed": 2365582283333811195,
+  "p_raw": 0.0042997850107494625,
+  "p_seed": 4828157916922793659,
+  "p_method": "two-sided centred studentized pair bootstrap of L_B - L_E",
+  "p_adjustment": "none",
+  "conditions": {
+    "events_dev_ok": true,
+    "events_eval_ok": true,
+    "converged_B": true,
+    "converged_B_rho_eps": true,
+    "ratio_defined": true,
+    "skill_ge_min": false,
+    "ci_lower_gt_0": false,
+    "ece_ok": true,
+    "p_raw_lt_alpha": true
+  },
+  "technical_criteria_met": false,
+  "thresholds": {
+    "min_success_pairs": 50,
+    "min_failure_pairs": 50,
+    "skill_min": 0.05,
+    "loss_floor": 1e-08,
+    "ece_max": 0.05,
+    "alpha_raw": 0.05
+  },
+  "inference_skipped": null
+}
