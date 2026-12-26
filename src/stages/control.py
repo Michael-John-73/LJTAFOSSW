@@ -67,8 +67,8 @@ def main() -> None:
              f"{new.get(a.key, 'default')} (E3 status {S.status('E3')})", a.why, by="user")
     print(f"{a.cmd} {a.key}: {cur.get(a.key, 'default')} -> {new.get(a.key, 'default')}")
     if S.status("E3") == "TECH_PASS":
-        print("!! E3 already passed: models trained earlier keep their settings; re-run E3 "
-              "(delete affected models) and later stages to apply this change.")
+        print("E3 has already completed. Existing models retain their original settings. "
+              "New settings apply only to new training runs and subsequent evaluations.")
 
 
 if __name__ == "__main__":

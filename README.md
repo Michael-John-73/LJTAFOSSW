@@ -2,9 +2,9 @@
 
 We ask how often we can identify both contributors to a fully overlapped blend of two independently watermarked images while keeping the false-attribution rate (FAR) within 0.1% in each query group. We use a frozen 48-bit Stable Signature extractor and 1,024 registered keys. We evaluate exact recovery of the unordered pair from one image. Detecting a watermark or identifying just one contributor leaves the two-source question unresolved.
 
-[1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_reproducibility.zip) · [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_feature_inputs.zip) · [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_review_inputs.zip)
+[1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_reproducibility.zip) · [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_feature_inputs.zip) · [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_review_inputs.zip)
 
-[Versioned repository](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1) · [Supplementary Table S5 (CSV)](tables/fi2_processing_contrasts.csv) · [SHA-256 manifest](SHA256SUMS)
+[Versioned repository](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1.1) · [Supplementary Table S5 (CSV)](tables/fi2_processing_contrasts.csv) · [SHA-256 manifest](SHA256SUMS)
 
 ![Experimental workflow from the manuscript](figures/figure_01_workflow.png)
 
@@ -76,17 +76,17 @@ We use four FAR adjustment families on the stored records. The locked analysis u
 
 ## 4. Set up the replay environment
 
-We use the [scirep-v1 snapshot](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1). We separate numerical recounts from feature scoring and retraining so that a reader can download only the required inputs. We retain the earlier [JISA snapshot](https://github.com/Michael-John-73/LJTAFOSSW/tree/jisa-repro-v2) for provenance.
+We publish the [scirep-v1.1 snapshot](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1.1) in three archives. We separate the inputs for numerical recounts, feature scoring and training.
 
 | Archive | Contents | Analyses |
 | --- | --- | --- |
-| [1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_reproducibility.zip) | All research scripts, configs, CA2 and FI2 scores, conditions, target IDs, control outcomes, Brier losses, CSVs and figures | Recounts, processing contrasts, calibration sensitivity |
-| [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_feature_inputs.zip) | CA2, FI2 and DV-G2 features, 1,024 registered keys, frozen seed-11 networks | Add to archive 1 for primary scoring and penalty selection |
-| [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_review_inputs.zip) | 240,000 training rows, seed-11 schedule, refitted models and the ordinary control, H2f2 predictions | Add to archives 1 and 2 for the training and sensitivity scripts |
+| [1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_reproducibility.zip) | All research scripts, configs, CA2 and FI2 scores, conditions, target IDs, control outcomes, Brier losses, CSVs and figures | Recounts, processing contrasts, calibration sensitivity |
+| [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_feature_inputs.zip) | CA2, FI2 and DV-G2 features, 1,024 registered keys, frozen seed-11 networks | Add to archive 1 for primary scoring and penalty selection |
+| [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_review_inputs.zip) | 240,000 training rows, seed-11 schedule, refitted models and the ordinary control, H2f2 predictions | Add to archives 1 and 2 for the training and sensitivity scripts |
 
 We use a new directory for the extracted files. The ZIPs share a directory layout and have separate internal manifests. The GitHub source download alone does not unpack the data. The repository-level checksum file covers the downloads, whereas the numerical ZIP has its own `SHA256SUMS`. We keep these manifests separate.
 
-In Windows PowerShell, from a directory containing the downloaded archives:
+We start in the download directory in Windows PowerShell.
 
 ```powershell
 Expand-Archive -LiteralPath .\Stable_Signature_reproducibility.zip -DestinationPath .\stable-signature-replay
@@ -95,7 +95,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Run `. .\.venv\Scripts\Activate.ps1` in PowerShell to use the environment for the remaining commands. You can also invoke `.\.venv\Scripts\python.exe` directly. The three recount commands use Python 3.10 or newer and NumPy. For the CUDA steps we recommend Python 3.11, a compatible NVIDIA driver and `python -m pip install -r requirements-review.txt` in this environment.
+We activate the environment with `. .\.venv\Scripts\Activate.ps1` in PowerShell or invoke `.\.venv\Scripts\python.exe` directly. The three recount commands require Python 3.10 or newer and NumPy. Our CUDA setup uses a compatible NVIDIA driver and the packages in `requirements-review.txt`. We install them with `python -m pip install -r requirements-review.txt`.
 
 ## 5. Replay each analysis
 
@@ -122,7 +122,7 @@ We provide the [Supplementary Table S5 CSV](tables/fi2_processing_contrasts.csv)
 
 ### Bootstrap replay for secondary FI2
 
-We compare the mean Brier loss over source pairs for the baseline and expanded explanations. The default command recalculates the losses from the saved per-pair values and reports the stored interval and p-value. With a CUDA-enabled PyTorch 2.11 installation for CUDA 12.8, we replay the recorded 20,000 percentile and studentized bootstrap draws:
+We compare the mean Brier loss of the baseline and expanded models across source pairs. By default we recompute the means from the saved pair-level losses and report the archived interval and p-value. With PyTorch 2.11 and CUDA 12.8, we can also reproduce the 20,000 percentile and studentized bootstrap draws.
 
 ```powershell
 python recount_fi2a.py --bootstrap-cuda
@@ -132,7 +132,7 @@ We obtain the replayed p-value 0.004299785. [secondary FI2 code](recount_fi2a.py
 
 ## 6. Rerun scoring from features on CUDA
 
-We used PyTorch 2.11 with CUDA 12.8. Install the CUDA-enabled build in the same Python environment. Confirm `torch.cuda.is_available()` returns `True`. After downloading the feature archive, extract it into the directory holding `recount.py`. For example, when the ZIP is in the parent directory:
+We used PyTorch 2.11 with CUDA 12.8. We extract the feature archive from the parent directory into the folder containing `recount.py`. We install the CUDA dependencies in the same environment and check that `torch.cuda.is_available()` returns `True` before scoring.
 
 ```powershell
 Expand-Archive -LiteralPath ..\Stable_Signature_feature_inputs.zip -DestinationPath .
@@ -142,11 +142,11 @@ python score_primary_features.py --output replay_outputs/primary_features.json
 python select_c6_penalty.py --output replay_outputs/c6_from_features
 ```
 
-- [score_primary_features.py](score_primary_features.py) rebuilds the top-32 candidate list, applies the frozen seed-11 joint and independent weights and the locked least-squares rule, recalibrates on CA2, and scores FI2. It writes group FAR and G2 recovery to `primary_features.json`.
-- [select_c6_penalty.py](select_c6_penalty.py) scores the 23-candidate λ grid on CA2 and DV-G2 features, screens the candidates on the reserved CA2 half, ranks by DV-G2 recovery at the full-CA2 cutoff, and saves `selection_lock.json` before evaluating the chosen λ on FI2. It writes `development.json`, `ca2_partition.npz`, `fi2_outcomes.npz` and `results.json` under the new output directory. The archived joint outputs provide the three seed comparisons. We expect λ=0 and 1,632 FI2 exact recoveries.
+- With [score_primary_features.py](score_primary_features.py), we rebuild the top-32 list and apply the frozen seed-11 joint and independent networks and the locked least-squares rule. We recalibrate on CA2, score FI2 and save group FAR and G2 recovery in `primary_features.json`.
+- With [select_c6_penalty.py](select_c6_penalty.py), we evaluate 23 penalties on CA2 and DV-G2 features. We screen them on the reserved CA2 half and rank eligible penalties by DV-G2 recovery at the full-CA2 cutoff. We save `selection_lock.json` before evaluating the selected penalty on FI2. We also save `development.json`, `ca2_partition.npz`, `fi2_outcomes.npz` and `results.json`. We selected λ=0 and recorded 1,632 exact recoveries on FI2. We compare these outcomes with the archived joint decisions at three seeds.
 - The scoring modules implement the registered key lookup, candidate packing, independent and joint judges, and the residual-based least-squares decision. [Scoring source](scoring/)
 
-Use a new output path for each run. For a run from image pixels, we generated 512×512 Stable Diffusion 2.1 base images with 50 DDIM steps and guidance scale 3.0, used one Stable Signature fine-tuned decoder per key, blended each pair before post-processing, and then extracted the 48-dimensional feature vector. The portable replay starts at saved scores, features or the training bank. Pixel regeneration and decoder training require the original caption manifests, image corpus and checkpoints.
+We use a separate output path for each run. In the original experiments, we generated 512×512 Stable Diffusion 2.1 base images with 50 DDIM steps and guidance scale 3.0, used one Stable Signature fine-tuned decoder per key, blended each pair before post-processing, and then extracted the 48-dimensional feature vector. The portable replay starts at saved scores, features or the training bank. Pixel regeneration and decoder training require the original caption manifests, image corpus and checkpoints.
 
 ## 7. Reproduce the supplementary analyses
 
@@ -154,7 +154,7 @@ We keep the recorded [sensitivity results](records/review/sensitivity/) and [ref
 
 ### Stratified counts and Supplementary Table S5
 
-With archive 1 and the CUDA environment we use
+We use archive 1 and the CUDA environment for both calculations.
 
 ```powershell
 python work_followup/paper_review/outputs.py
@@ -165,7 +165,7 @@ python work_followup/paper_review/table_s5.py
 
 ### Decision controls using saved weights
 
-After extracting archive 2 as in Section 6, we add archive 3 to the same directory. These commands evaluate the candidate lists, penalty grid and stored feature ablations without retraining.
+After extracting archive 2 as in Section 6, we add archive 3 to the same directory. We evaluate the candidate lists, penalty grid and stored feature ablations without retraining.
 
 ```powershell
 Expand-Archive -LiteralPath ..\Stable_Signature_review_inputs.zip -DestinationPath .
@@ -174,11 +174,11 @@ python work_followup/paper_review/sensitivity.py --part refits
 python work_followup/paper_review/contrast_figure.py
 ```
 
-We write the list-size and ablation summaries to `replay_outputs/sensitivity/`. The plotting script uses the published JSON summaries to draw the decision controls in `replay_outputs/figures/decision_sensitivity.pdf`.
+We write the list-size and ablation summaries to `replay_outputs/sensitivity/`. We plot the decision controls from the published JSON summaries and save the figure as `replay_outputs/figures/decision_sensitivity.pdf`.
 
 ### Optional retraining from the archived bank
 
-We used an RTX 5080, PyTorch 2.11.0 and CUDA 12.8. The [refit script](work_followup/paper_review/refit.py) checks the GPU model, the training configuration and the original schedule digest. It draws training examples only from the bank. The following sequence requires all three archives. It retrains five feature removals, the unmasked reference and the zero-inner-step model before running the full [sensitivity analysis](work_followup/paper_review/sensitivity.py).
+We used an RTX 5080, PyTorch 2.11.0 and CUDA 12.8. In [refit.py](work_followup/paper_review/refit.py), we check the GPU model, training configuration and original schedule digest. We train only on the archived bank. With all three archives, we can refit the five feature ablations, the unmasked reference and the zero-inner-step model before the full [sensitivity analysis](work_followup/paper_review/sensitivity.py).
 
 ```powershell
 python work_followup/paper_review/refit.py
@@ -187,7 +187,7 @@ python work_followup/paper_review/refit.py --zero-only
 python work_followup/paper_review/sensitivity.py --part all --refitted
 ```
 
-We store new weights under `replay_outputs/refits/`. With `--refitted` we read those weights. With no such flag we read the archived control weights. The `all` mode also trains the nine-pass ordinary control, recalibrates each configuration on CA2 and scores FI2. The final identity step needs the preceding list, ordinary and ablation outputs. The exploratory family contains 29 configurations and four groups. Timing and retrained values can depend on the GPU and software environment.
+We store new weights under `replay_outputs/refits/`. With `--refitted` we read those weights. With no such flag we read the archived control weights. In `all` mode, we also train the nine-pass ordinary control, recalibrate each configuration on CA2 and score FI2. The final identity step needs the preceding list, ordinary and ablation outputs. The exploratory family contains 29 configurations and four groups. Timing and retrained values can depend on the GPU and software environment.
 
 ## 8. Source and data boundaries
 

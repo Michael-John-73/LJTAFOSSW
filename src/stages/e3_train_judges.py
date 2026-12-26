@@ -157,9 +157,9 @@ def main() -> None:
                          if v.get("live_changes") or v.get("settings_final") != v.get("settings_default"))
         rep["live_changed_models"] = changed
         if changed:
-            S.issue(f"user live changes (state/live_overrides.json) affected {len(changed)} models: "
-                    f"{changed}; see each model json 'live_changes'. Retrain others by deleting their .pt/.json "
-                    "if every model must share the changed settings.")
+            S.issue(f"Runtime overrides (state/live_overrides.json) affected {len(changed)} models: "
+                    f"{changed}. Each model record lists the changes under 'live_changes'. "
+                    "Earlier models retain the settings used during training.")
 
 
         ext = ss_official.Extractor(cfg, dev)

@@ -137,7 +137,7 @@ def _plan(d, name: str, plan: dict, confirm: bool) -> bool:
     msg = "NA" if est is None else f"{est / 3600:.2f} h"
     progress.log(f"{name}: {plan['models']} models, estimated training time {msg} (old E3 training seconds)")
     if not confirm:
-        progress.log(f"{name}: plan only (no training). Re-run with --confirm after user approval.")
+        progress.log(f"{name}: planning complete. Training requires approval and --confirm.")
         return False
     return True
 

@@ -93,8 +93,8 @@ class State:
                 raise GateError(f"{stage} needs {p}=TECH_PASS (now {self.status(p)})")
             self.verify_outputs(p)
         if stage in APPROVALS and APPROVALS[stage] not in self.s["approvals"]:
-            raise GateError(f"{stage} needs user approval '{APPROVALS[stage]}' "
-                            f"(stages/approve.py, run only on the user's instruction)")
+            raise GateError(f"{stage} requires recorded approval '{APPROVALS[stage]}' "
+                            f"(stages/approve.py)")
         if self.s["config_hash"] is None:
             self.s["config_hash"] = config_hash
         elif self.s["config_hash"] != config_hash:

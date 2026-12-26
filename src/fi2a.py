@@ -336,7 +336,7 @@ def main():
     parser.add_argument("--confirm", action="store_true", required=True,
                         help="Run the FI2 secondary analysis continuously, resuming if interrupted")
     parser.add_argument("--local-scratch", action="store_true",
-                        help="Store temporary PNGs under this user's local application data")
+                        help="Temporary PNG storage in the local application data directory")
     args = parser.parse_args()
     sys.addaudithook(offline)
     parent, run = Run(str(ROOT), SOURCE), Run(str(ROOT), STUDY)

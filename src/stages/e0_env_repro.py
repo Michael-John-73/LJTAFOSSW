@@ -256,7 +256,7 @@ def main() -> None:
             S.state.save()
         S.state.finish("E0", "TECH_PASS" if ok else "FAIL", files,
                        note="gate passed; awaiting user approval E0_to_E1" if ok else
-                       "gate failed: stop and inspect setup, no hyper-parameter change",
+                       "E0 setup check failed. Hyperparameters remain unchanged.",
                        required_parts=["prepare", "repro"] if ok else None)
         progress.log(f"E0 {'TECH_PASS — 사용자 승인 대기' if ok else 'FAIL — 중단'}")
 
