@@ -1,0 +1,143 @@
+{
+  "study_id": "prc_ss_two_source_limits",
+  "protocol_version": "hypothesis_rev4_design_v2_20261023",
+  "paths": {
+    "root": "./work",
+    "ss_repo": "./external/third_party/stable_signature",
+    "sd_ckpt": "./external/models/sd2-1-base/v2-1_512-ema-pruned.ckpt",
+    "sd_diffusers": "./external/hf_cache/hub/models--sd2-community--stable-diffusion-2-1-base/snapshots/4e63672c03103b6c636b8fb4119ba982469b2955",
+    "extractor": "./external/models/stable_signature/dec_48b_whit.torchscript.pt",
+    "coco_captions": "./external/coco/annotations/captions_train2017.json",
+    "coco_val_images": "./external/coco/val2017",
+    "coco_val_instances": "./external/coco/annotations/instances_val2017.json",
+    "ss_train_dir": "./work/data/coco/ss_train",
+    "ss_val_dir": "./work/data/coco/ss_val",
+    "manifests": "./work/data/manifests",
+    "latents": "./work/data/latents",
+    "images": "./work/data/images",
+    "features": "./work/data/features",
+    "runs": "./work/runs",
+    "logs": "./work/logs",
+    "state": "./work/state"
+  },
+  "seeds": {
+    "master": 20261006,
+    "ss_finetune": 0,
+    "judges": [11, 22, 33],
+    "primary_judge_seed": 11,
+    "bootstrap": 20261024
+  },
+  "generation": {
+    "resolution": 512,
+    "guidance_scale": 3.0,
+    "steps": 50,
+    "scheduler": "DDIM",
+    "latent_scaling_factor": 0.18215,
+    "e0_prompts": 64
+  },
+  "ss_official": {
+    "batch_size": 4,
+    "img_size": 256,
+    "loss_i": "watson-vgg",
+    "loss_w": "bce",
+    "lambda_i": 0.2,
+    "lambda_w": 1.0,
+    "optimizer": "AdamW,lr=5e-4",
+    "steps": 100,
+    "warmup_steps": 20,
+    "num_bits": 48,
+    "log_freq": 10,
+    "save_img_freq": 1000,
+    "train_images": 500,
+    "val_images": 1000,
+    "official_val_keys": 16,
+    "light_val_images": 64
+  },
+  "keys": {
+    "registered": 1024,
+    "unregistered": 128,
+    "bits": 48
+  },
+  "splits": {
+    "TR": 20000,
+    "DV": 4000,
+    "CA": 40000,
+    "FI": 20000,
+    "H2d": 4000,
+    "H2f": 4000
+  },
+  "combo_buckets": {"TR": 0.7, "DV": 0.1, "CA": 0.1, "FI": 0.1},
+  "decode_jobs": {
+    "TR": {"D0": 8000, "registered": 20000, "unregistered": 4000},
+    "DV": {"D0": 4000, "registered": 4000, "unregistered": 3000},
+    "CA": {"D0": 40000, "registered": 40000, "unregistered": 30000},
+    "FI": {"D0": 20000, "registered": 20000, "unregistered": 15000},
+    "H2d": {"D0": 0, "registered": 4000, "unregistered": 0},
+    "H2f": {"D0": 0, "registered": 4000, "unregistered": 0}
+  },
+  "conditions": {
+    "main_alpha": [0.2, 0.35, 0.5, 0.65, 0.8],
+    "main_T": ["none", "jpeg80", "jpeg50", "resize05"],
+    "map_alpha": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95],
+    "h2_T": ["jpeg35", "resize05_jpeg50"],
+    "bank_alpha_range": [0.2, 0.8],
+    "bank_alpha_bins": [[0.2, 0.4], [0.4, 0.6], [0.6, 0.8]]
+  },
+  "bank": {
+    "per_task": 5000,
+    "source_groups": 4,
+    "s_mix": {"2": 0.5, "1": 0.3, "0": 0.2}
+  },
+  "judges": {
+    "candidates_L": 32,
+    "token_hidden": 128,
+    "token_out": 64,
+    "pair_hidden": 128,
+    "ratio_hidden": 32,
+    "ratio_loss_weight": 0.1,
+    "capacity_tolerance": 0.05,
+    "fomaml": {
+      "tasks_per_step": 4,
+      "support": 8,
+      "query": 4,
+      "inner_lr": 0.05,
+      "inner_steps": 1,
+      "outer_lr": 0.001,
+      "steps": 4000
+    },
+    "rls_lambdas": [0.0, 0.01, 0.02, 0.05, 0.1, 0.2],
+    "flops_tolerance": 0.10
+  },
+  "calibration": {
+    "target_rate": 0.001,
+    "max_errors_per_group": 2,
+    "h1_family_size": 12,
+    "aux_family_size": 80,
+    "alpha": 0.05
+  },
+  "statistics": {
+    "bootstrap": 20000,
+    "permutation": 20000,
+    "holm_alpha": 0.05,
+    "target_margin_pp": 5.0
+  },
+  "h2": {
+    "l2": 1.0,
+    "brier_margin": 0.02,
+    "ece_bins": 10,
+    "ece_max": 0.05,
+    "min_class_pairs": 50
+  },
+  "e0_gate": {
+    "vae_max_abs_diff": 0.001,
+    "extractor_max_abs_diff": 0.0001,
+    "bit_acc_min": 0.95,
+    "psnr_range": [28.0, 32.0],
+    "ssim_min": 0.85,
+    "storage_margin_gb": 20.0
+  },
+  "gpu": {
+    "vram_fraction": 0.85,
+    "batch_candidates": [1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
+  }
+}

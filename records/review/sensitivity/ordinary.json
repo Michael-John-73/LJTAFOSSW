@@ -1,0 +1,19 @@
+[
+  {
+    "method": "ordinary9",
+    "L": 32,
+    "sets": 529,
+    "tau": -0.03969679772853851,
+    "wrong_G0": 0,
+    "wrong_G1": 0,
+    "wrong_G2": 1,
+    "covered": 14640,
+    "proposed": 4077,
+    "exact": 1450,
+    "empty": 37096,
+    "pairs": 1451,
+    "wrong_G3": 9,
+    "max_upper": 0.00047952050737568724,
+    "review_family": 116
+  }
+]

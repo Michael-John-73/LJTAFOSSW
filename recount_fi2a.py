@@ -1,4 +1,4 @@
-"""We recompute the Appendix B.2 contrast from the saved pair-level losses."""
+"""We recompute the secondary Brier contrast from the saved pair-level losses."""
 from argparse import ArgumentParser
 from pathlib import Path
 import json

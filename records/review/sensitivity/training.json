@@ -1,0 +1,12 @@
+{
+  "seed": 11,
+  "method": "nine ordinary microbatches, no adaptation, one AdamW update",
+  "loss": 1.3626797199249268,
+  "seconds": 460.85987829999067,
+  "steps": 4000,
+  "forward_backward_passes": 36000,
+  "gradient_examples": 256000,
+  "unique_positions_per_update": 48,
+  "query_weight": 2,
+  "note": "Same model passes as J. No claim of identical wall time or optimizer overhead."
+}

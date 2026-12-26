@@ -1,0 +1,42 @@
+{
+  "method": "J",
+  "seed": 11,
+  "mode": "fomaml",
+  "removed_pair_input": "sim",
+  "zeroed_columns_half_open": [
+    131,
+    132
+  ],
+  "schedule_sha": "d671f816146aedd81387fd9713870d4cccddf00d7d5b0e7bdf2a8d6d4456cb95",
+  "settings": {
+    "ratio_loss_weight": 0.1,
+    "ratio_loss": "mse",
+    "outer_lr": 0.001,
+    "inner_lr": 0.05,
+    "fomaml_adapted_weight": 0.5,
+    "plain64_query_weight": 2.0
+  },
+  "fomaml": {
+    "tasks_per_step": 4,
+    "support": 8,
+    "query": 4,
+    "inner_lr": 0.05,
+    "inner_steps": 1,
+    "outer_lr": 0.001,
+    "steps": 4000
+  },
+  "steps": 4000,
+  "final_loss": 1.190202236175537,
+  "train_seconds": 41.69263689999934,
+  "cuda_graph_gradients": true,
+  "original_schedule_warmup_steps_included": 3,
+  "tf32_matmul": false,
+  "inputs": {
+    "BANK.npy": "3754df316ad4eda072ffa61ff8d2f6197ed5a12e26818e2d8b3566987461509f",
+    "queries_BANK.npz": "a2c3479951b2abe80d42ff3a7272ff34efb54984935784e208d9d99e0389240e",
+    "keys.npy": "560113a603ed936a2e48e9b682ce0eb7b142ec247f0420d669f36b0d18d609f5"
+  },
+  "device": "NVIDIA GeForce RTX 5080",
+  "torch_version": "2.11.0+cu128",
+  "sha256": "e634dac65ac0bc0694c67151be2c50f5c018c9605143af390708bd1c4efc22ef"
+}

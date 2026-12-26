@@ -1,12 +1,14 @@
-# Limits of Joint Two-Source Attribution under Fully Overlapped Stable Signature Watermarks
+# Limits of joint two-source attribution in blended Stable Signature images
 
 We ask how often we can identify both contributors to a fully overlapped blend of two independently watermarked images while keeping the false-attribution rate (FAR) within 0.1% in each query group. We use a frozen 48-bit Stable Signature extractor and 1,024 registered keys. We evaluate exact recovery of the unordered pair from one image. Detecting a watermark or identifying just one contributor leaves the two-source question unresolved.
 
-[Download the reproducibility ZIP](reproducibility/Stable_Signature_reproducibility.zip) · [Versioned ZIP](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/jisa-repro-v2/reproducibility/Stable_Signature_reproducibility.zip) · [SHA-256 manifest](SHA256SUMS)
+[1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_reproducibility.zip) · [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_feature_inputs.zip) · [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_review_inputs.zip)
+
+[Versioned repository](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1) · [Supplementary Table S5 (CSV)](tables/fi2_processing_contrasts.csv) · [SHA-256 manifest](SHA256SUMS)
 
 ![Experimental workflow from the manuscript](figures/figure_01_workflow.png)
 
-[Figure 1 vector PDF](figures/figure_01_workflow.pdf) · [All seven manuscript figures](figures/) · [Processing comparisons and intervals (Table 7)](tables/fi2_processing_contrasts.csv)
+[Figure 1 (PDF)](figures/figure_01_workflow.pdf) · [Main and supplementary figures](figures/) · [Archive contents](reproducibility/README.md)
 
 | Source A, key 506 | Source B, key 77 | 50:50 blend after JPEG quality 50 |
 | --- | --- | --- |
@@ -65,20 +67,24 @@ The original H1 and H2 tests remain inconclusive. In the follow-up, C1-F, C2-F, 
 | [Locked FI2 FAR](tables/locked_fi2_far.csv) | Counts, observed FAR and adjusted upper limits for every configuration and group |
 | [FI2 G2 outcomes](tables/fi2_g2_outputs.csv) | Exact pairs, correct singletons, abstentions and incorrect outputs |
 | [FI2 condition and group results](tables/fi2_strata.csv) | Counts and pointwise FAR upper limits by blend and processing condition |
-| [FI2 processing comparisons (Table 7)](tables/fi2_processing_contrasts.csv) | Exact counts, discordant counts, paired differences and pointwise 95% intervals for all 36 comparisons |
+| [FI2 processing comparisons (Supplementary Table S5)](tables/fi2_processing_contrasts.csv) | Exact counts, discordant counts, paired differences and pointwise 95% intervals for all 36 comparisons |
 | [CA2 sensitivity](records/ca2_sensitivity.json) | Threshold variation and changes in recovery with FI2 scores held fixed |
-| [Appendix B.2 contrast](records/fi2a_contrast.json) | Recorded pair-level Brier summary, bootstrap interval and p-value |
+| [secondary FI2 contrast](records/fi2a_contrast.json) | Recorded pair-level Brier summary, bootstrap interval and p-value |
 | [Reproducibility ZIP and file map](reproducibility/) | CA2/FI2 scores and registered targets, paired control outcomes, paired Brier losses, and recount scripts |
 
 We use four FAR adjustment families on the stored records. The locked analysis uses 104 group bounds. The feature, list-size, penalty and training sweeps use 29 configurations × 4 groups. The pair-only control uses 104 locked bounds plus 12 new group-by-seed bounds. The G2-selected comparison uses 104 plus four. We keep the pointwise bounds in the condition CSV separate from these adjustments.
 
 ## 4. Set up the replay environment
 
-We provide two ZIPs. The numerical archive contains scores, target IDs, published outcomes, scripts and their SHA-256 manifest. The feature archive adds the original 48-dimensional feature arrays, the study's test keybook, and the frozen primary judge weights for rerunning inference. Use the same extraction directory for both archives.
+We use the [scirep-v1 snapshot](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1). We separate numerical recounts from feature scoring and retraining so that a reader can download only the required inputs. We retain the earlier [JISA snapshot](https://github.com/Michael-John-73/LJTAFOSSW/tree/jisa-repro-v2) for provenance.
 
-- [Version 2 numerical archive](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/jisa-repro-v2/reproducibility/Stable_Signature_reproducibility.zip)
-- [Version 2 feature and weight archive](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/jisa-repro-v2/reproducibility/Stable_Signature_feature_inputs.zip)
-- [Archive layout, formats and SHA-256 checksums](reproducibility/)
+| Archive | Contents | Analyses |
+| --- | --- | --- |
+| [1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_reproducibility.zip) | All research scripts, configs, CA2 and FI2 scores, conditions, target IDs, control outcomes, Brier losses, CSVs and figures | Recounts, processing contrasts, calibration sensitivity |
+| [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_feature_inputs.zip) | CA2, FI2 and DV-G2 features, 1,024 registered keys, frozen seed-11 networks | Add to archive 1 for primary scoring and penalty selection |
+| [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_review_inputs.zip) | 240,000 training rows, seed-11 schedule, refitted models and the ordinary control, H2f2 predictions | Add to archives 1 and 2 for the training and sensitivity scripts |
+
+We use a new directory for the extracted files. The ZIPs share a directory layout and have separate internal manifests. The GitHub source download alone does not unpack the data. The repository-level checksum file covers the downloads, whereas the numerical ZIP has its own `SHA256SUMS`. We keep these manifests separate.
 
 In Windows PowerShell, from a directory containing the downloaded archives:
 
@@ -89,7 +95,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Run `. .\.venv\Scripts\Activate.ps1` in PowerShell to use the environment for the remaining commands. You can also invoke `.\.venv\Scripts\python.exe` directly. The numerical replays require Python 3.10 or newer and NumPy.
+Run `. .\.venv\Scripts\Activate.ps1` in PowerShell to use the environment for the remaining commands. You can also invoke `.\.venv\Scripts\python.exe` directly. The three recount commands use Python 3.10 or newer and NumPy. For the CUDA steps we recommend Python 3.11, a compatible NVIDIA driver and `python -m pip install -r requirements-review.txt` in this environment.
 
 ## 5. Replay each analysis
 
@@ -98,13 +104,13 @@ Run `. .\.venv\Scripts\Activate.ps1` in PowerShell to use the environment for th
 | Locked H1-F and C6-F | `python recount.py` | 27 CA2 cutoffs and 104 simultaneous FI2 FAR bounds. Primary G2 recovery 2,241 joint, 84 independent, and 840 for the locked baseline (λ=0.20). |
 | Pair-only H1-F control | `python recount_controls.py` | Recalibrated independent cutoff 4.613638 at seed 11. Recovery 124 versus 2,241 joint. |
 | G2-selected C6-F control | `python recount_controls.py` | Selection λ=0 from the stored grid, recovery 1,632, and joint gains +1.218, +1.550, −0.180 points at seeds 11, 22 and 33. |
-| Appendix B.2 Brier contrast | `python recount_fi2a.py` | 50,000 paired losses, −7.116% relative change, recorded interval [−12.231%, −2.235%]. |
+| secondary FI2 Brier contrast | `python recount_fi2a.py` | 50,000 paired losses, −7.116% relative change, recorded interval [−12.231%, −2.235%]. |
 
 ### Locked evaluation and pair-only acceptance
 
 We read one row per source pair in each CA2/FI2 group. The arrays `G2_ids` and `G2_score` hold the two proposed IDs and scores. `G2_out` holds the accepted IDs. An ID of −1 marks an empty slot. We calculate each group's second-largest score among erroneous proposals, take the maximum of the four group cutoffs, and apply a strict `score > cutoff` rule. We then count the correct pairs and wrongly attributed queries on FI2. For the pair-only control, we assign the smaller of the two independent logits to both IDs and repeat calibration without retraining. [Locked recount](recount.py) · [Control replay](recount_controls.py)
 
-### Reconstruct the processing comparisons in Table 7
+### Reconstruct the processing comparisons in Supplementary Table S5
 
 We use the numerical archive only. Under `work_followup/ss_overlap_followup_v1/`, we join `data/sealed/queries/queries_FI2_G2.npz` to `evaluation/predictions/FI2_*.npz` by the recorded row order. We compare the two sorted accepted IDs in `G2_out` with the sorted targets `id1` and `id2`. For λ=0, we align `controls/c6/fi2_outcomes.npz` by `G2_pair` and use `R_LS_dev_G2_exact`. We compare each joint judge with the independent judge at the same seed and with both least-squares baselines.
 
@@ -112,9 +118,9 @@ We use the numerical archive only. Under `work_followup/ss_overlap_followup_v1/`
 - Within each group we draw 20,000 bootstrap samples of size `n` with replacement. We use PyTorch 2.11 with CUDA 12.8, one CUDA generator per condition seeded with `20261218 + t`, and batches of 400 rows of `torch.randint(n, (400, n), device="cuda", generator=g)`. We share the draws across rules and seeds, retaining the original pair order within each condition. We use linear interpolation at the 2.5th and 97.5th percentiles of the resampled differences.
 - These pointwise intervals condition on the fitted weights and cutoffs. We leave both interval fields empty when the data contain no discordant pairs. Resampling CA2 instead measures cutoff sensitivity at fixed FI2 scores. We cannot infer uncertainty across future training runs from either calculation.
 
-We provide the [Table 7 CSV](tables/fi2_processing_contrasts.csv) alongside the versioned archives. The two version 2 ZIPs retain their original contents.
+We provide the [Supplementary Table S5 CSV](tables/fi2_processing_contrasts.csv) alongside the versioned archives. The numerical archive includes this CSV and the processing labels. We provide [table_s5.py](work_followup/paper_review/table_s5.py) to reconstruct the four conditions × three seeds × three comparisons on CUDA. The script writes a separate file under `replay_outputs/tables/`. It leaves the published CSV unchanged.
 
-### Bootstrap replay for Appendix B.2
+### Bootstrap replay for secondary FI2
 
 We compare the mean Brier loss over source pairs for the baseline and expanded explanations. The default command recalculates the losses from the saved per-pair values and reports the stored interval and p-value. With a CUDA-enabled PyTorch 2.11 installation for CUDA 12.8, we replay the recorded 20,000 percentile and studentized bootstrap draws:
 
@@ -122,7 +128,7 @@ We compare the mean Brier loss over source pairs for the baseline and expanded e
 python recount_fi2a.py --bootstrap-cuda
 ```
 
-We obtain the replayed p-value 0.004299785. [Appendix B.2 code](recount_fi2a.py) · [Recorded result](records/fi2a_contrast.json)
+We obtain the replayed p-value 0.004299785. [secondary FI2 code](recount_fi2a.py) · [Recorded result](records/fi2a_contrast.json)
 
 ## 6. Rerun scoring from features on CUDA
 
@@ -130,7 +136,7 @@ We used PyTorch 2.11 with CUDA 12.8. Install the CUDA-enabled build in the same 
 
 ```powershell
 Expand-Archive -LiteralPath ..\Stable_Signature_feature_inputs.zip -DestinationPath .
-python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements-review.txt
 python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"
 python score_primary_features.py --output replay_outputs/primary_features.json
 python select_c6_penalty.py --output replay_outputs/c6_from_features
@@ -140,4 +146,52 @@ python select_c6_penalty.py --output replay_outputs/c6_from_features
 - [select_c6_penalty.py](select_c6_penalty.py) scores the 23-candidate λ grid on CA2 and DV-G2 features, screens the candidates on the reserved CA2 half, ranks by DV-G2 recovery at the full-CA2 cutoff, and saves `selection_lock.json` before evaluating the chosen λ on FI2. It writes `development.json`, `ca2_partition.npz`, `fi2_outcomes.npz` and `results.json` under the new output directory. The archived joint outputs provide the three seed comparisons. We expect λ=0 and 1,632 FI2 exact recoveries.
 - The scoring modules implement the registered key lookup, candidate packing, independent and joint judges, and the residual-based least-squares decision. [Scoring source](scoring/)
 
-Use a new output path for each run. For a run from image pixels, we generated 512×512 Stable Diffusion 2.1 base images with 50 DDIM steps and guidance scale 3.0, used one Stable Signature fine-tuned decoder per key, blended each pair before post-processing, and then extracted the 48-dimensional feature vector. The released execution starts at saved scores or saved features. Pixel regeneration and decoder training require the original caption manifests, image corpus and checkpoints.
+Use a new output path for each run. For a run from image pixels, we generated 512×512 Stable Diffusion 2.1 base images with 50 DDIM steps and guidance scale 3.0, used one Stable Signature fine-tuned decoder per key, blended each pair before post-processing, and then extracted the 48-dimensional feature vector. The portable replay starts at saved scores, features or the training bank. Pixel regeneration and decoder training require the original caption manifests, image corpus and checkpoints.
+
+## 7. Reproduce the supplementary analyses
+
+We keep the recorded [sensitivity results](records/review/sensitivity/) and [refit metadata](records/review/refits/) separate from new outputs. We use the pinned [review environment](requirements-review.txt) and run the following commands from the directory created in Section 4. These scripts check the portable manifests before reading experimental inputs.
+
+### Stratified counts and Supplementary Table S5
+
+With archive 1 and the CUDA environment we use
+
+```powershell
+python work_followup/paper_review/outputs.py
+python work_followup/paper_review/table_s5.py
+```
+
+[outputs.py](work_followup/paper_review/outputs.py) reuses the archived scores and the original cutoffs to partition outcomes by group, processing and blend weight. We resample CA2 2,000 times with seed 20261218 and hold FI2 scores fixed. The outputs are `fi2_strata.csv`, `fi2_g2_outputs.csv` and `ca2_sensitivity.json` under `replay_outputs/tables/`. The separate S5 calculation resamples FI2 pairs within each processing condition. We report pointwise intervals in the [36-row CSV](tables/fi2_processing_contrasts.csv).
+
+### Decision controls using saved weights
+
+After extracting archive 2 as in Section 6, we add archive 3 to the same directory. These commands evaluate the candidate lists, penalty grid and stored feature ablations without retraining.
+
+```powershell
+Expand-Archive -LiteralPath ..\Stable_Signature_review_inputs.zip -DestinationPath .
+python work_followup/paper_review/sensitivity.py --part grid
+python work_followup/paper_review/sensitivity.py --part refits
+python work_followup/paper_review/contrast_figure.py
+```
+
+We write the list-size and ablation summaries to `replay_outputs/sensitivity/`. The plotting script uses the published JSON summaries to draw the decision controls in `replay_outputs/figures/decision_sensitivity.pdf`.
+
+### Optional retraining from the archived bank
+
+We used an RTX 5080, PyTorch 2.11.0 and CUDA 12.8. The [refit script](work_followup/paper_review/refit.py) checks the GPU model, the training configuration and the original schedule digest. It draws training examples only from the bank. The following sequence requires all three archives. It retrains five feature removals, the unmasked reference and the zero-inner-step model before running the full [sensitivity analysis](work_followup/paper_review/sensitivity.py).
+
+```powershell
+python work_followup/paper_review/refit.py
+python work_followup/paper_review/refit.py --full-only
+python work_followup/paper_review/refit.py --zero-only
+python work_followup/paper_review/sensitivity.py --part all --refitted
+```
+
+We store new weights under `replay_outputs/refits/`. With `--refitted` we read those weights. With no such flag we read the archived control weights. The `all` mode also trains the nine-pass ordinary control, recalibrates each configuration on CA2 and scores FI2. The final identity step needs the preceding list, ordinary and ablation outputs. The exploratory family contains 29 configurations and four groups. Timing and retrained values can depend on the GPU and software environment.
+
+## 8. Source and data boundaries
+
+- We include the [original generation, training and evaluation pipeline](src/), [study configurations](src/configs/), [follow-up stages](src/ss_followup/), [secondary FI2 analysis](src/fi2a.py), [pair-only control](work_followup/h1f_pair_min_v1/pair_control.py) and [penalty reselection](work_followup/c6f_lambda_dev_v1/lambda_control.py). The original stages rely on the historical workspace. For portable execution we use the commands in Sections 4–7.
+- We include four [earlier E5/E6 module variants](historical/e5_e6/prc_ss/) separately from the follow-up modules. The release uses relative paths and portable manifests. The original lock and its run-specific digests describe the historical files. We do not use this release to overwrite or reissue the lock.
+- We record the [experimental environment](requirements-experiment.txt) and Stable Signature revision `c91217c06e953a4eaf270ef9de4a3939bcea3366`. The [upstream implementation](https://github.com/facebookresearch/stable_signature/tree/c91217c06e953a4eaf270ef9de4a3939bcea3366), original COCO and WIT inputs, caption assignments, Stable Diffusion 2.1 base, Watson-VGG weights and the 48-bit extractor require separate access. We do not redistribute those external assets, the full image collection or historical machine state. Full pixel-level regeneration requires these inputs in a separate workspace.
+- We provide the figure PDFs for [Fig. 1](figures/figure_01_workflow.pdf), [Fig. 2](figures/figure_02_operating_range.pdf), [Fig. 3](figures/figure_05_attribution_evidence.pdf), [Fig. 4](figures/figure_07_decision_sensitivity.pdf), [Fig. S1](figures/figure_03_confirmation_far.pdf), [Fig. S2](figures/figure_04_candidate_coverage.pdf) and [Fig. S3](figures/figure_06_failure_examples.pdf). The [figure-building sources](Final_Article/figures/) refer to the original workspace and image assets.

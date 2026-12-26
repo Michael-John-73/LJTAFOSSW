@@ -1,0 +1,82 @@
+{
+  "design_id": "ss_overlap_followup_v1",
+  "design_version": "2026-12-08",
+  "base_protocol": "hypothesis_rev4_design_v2_20261023",
+  "instruction_doc": "README.md",
+  "default_run_id": "ss_overlap_followup_v1",
+  "seeds": {
+    "split": 80401,
+    "synth": 80402,
+    "bootstrap": 80403,
+    "dev_half": 80404,
+    "alt": 80405,
+    "model_seeds": [11, 22, 33],
+    "primary_model_seed": 11
+  },
+  "splits": {"CA2": 40000, "FI2": 50000, "H2d2": 12000, "H2f2": 12000},
+  "split_code": {"CA2": 0, "FI2": 1, "H2d2": 2, "H2f2": 3},
+  "unregistered_block_of": {"CA2": "CA", "FI2": "FI"},
+  "groups": ["G0", "G1", "G2", "G3"],
+  "candidates_L": 32,
+  "rank_L_grid": [8, 16, 32, 64, 128, 1024],
+  "rls_lambda": 0.2,
+  "a4": {"lambda": 0.2, "eps": 1e-12, "cells": ["A4_hard_add", "A4_hard_joint", "A4_soft_add", "A4_soft_joint"]},
+  "learned_methods": ["I", "I_cap", "J", "J_0", "J_sep", "J_plain48", "J_plain64"],
+  "calibration": {
+    "target_rate": 0.001,
+    "design_p": 0.0003,
+    "family_size": 104,
+    "alpha": 0.05,
+    "expected_ca2_max_errors": 1,
+    "expected_fi2_max_errors": 27,
+    "descriptive_configs": ["R_corr"]
+  },
+  "contrasts": {
+    "H1-F": ["J", "I"],
+    "C1-F": ["J", "I_cap"],
+    "C2-F": ["J_0", "J_sep"],
+    "C3-F": ["J", "J_0"],
+    "C4-F": ["J", "J_plain48"],
+    "C5-F": ["J", "J_plain64"],
+    "C6-F": ["J", "R_LS"]
+  },
+  "effects": {
+    "family": ["H1-F", "C1-F", "C2-F", "C3-F", "C4-F", "C5-F", "C6-F", "H2-F"],
+    "holm_alpha": 0.05,
+    "bootstrap": 20000,
+    "flops_tolerance": 0.10,
+    "target_margin_pp": 5.0,
+    "capacity_ratio": [1.0, 1.05],
+    "grad_flops_match_tol": 0.01
+  },
+  "power": {"deltas_pp": [0.5, 1.0, 5.0], "alpha": 0.00625, "dev_split": "DV", "dev_group": "G2"},
+  "a5": {"l2_mean_scale": 0.5, "allowed_errors_dev": 0, "newton_iters": 100, "tol": 1e-10},
+  "h2f": {
+    "T": ["jpeg35", "resize05_jpeg50"],
+    "min_success_pairs": 50,
+    "min_failure_pairs": 50,
+    "l2": 1.0,
+    "skill_min": 0.05,
+    "loss_floor": 1e-8,
+    "ece_bins": 10,
+    "ece_max": 0.05,
+    "bootstrap": 20000,
+    "design_pair_success_p": 0.005
+  },
+  "dev": {"c3_batches": 32, "c3_batch_size": 1024},
+  "data": {
+    "required_sources": 228000,
+    "latent_block": 256,
+    "feature_chunk": 8192,
+    "storage_margin_gb": 20.0,
+    "caption_fields": ["dataset", "version", "license", "source_id", "caption_id", "caption"],
+    "old_dataset_aliases": ["coco", "mscoco", "coco2017", "coco_2017", "coco_train2017", "coco_captions_train2017"],
+    "probe_decode_rows_per_key": 64
+  },
+  "alt": {
+    "C3R": {"study_id": "ss_overlap_followup_v1_C3R_dev", "ratio_loss_weight": 0.1, "g_hidden": 32},
+    "C45R": {"study_id": "ss_overlap_followup_v1_C45R_dev", "schedules": ["legacy", "balanced"],
+             "arms": {"J": "fomaml", "J_plain48": "plain48", "J_plain64": "plain64"},
+             "steps_per_block": 12, "partial_block_rule": "first tasks of the block permutation"}
+  }
+}

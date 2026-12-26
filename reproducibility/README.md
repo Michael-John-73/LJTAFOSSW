@@ -1,14 +1,22 @@
-# Reproducibility files
+# Data and code for the Scientific Reports manuscript
 
-We release two archives. We extract the numerical ZIP first, then extract the feature ZIP into the same directory for CUDA rescoring.
+We release three archives under [scirep-v1](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1). We unpack them into one empty directory, preserving their relative paths. [Setup and commands](../README.md) · [Distribution checksums](https://github.com/Michael-John-73/LJTAFOSSW/blob/scirep-v1/SHA256SUMS)
 
-| Archive | Files and purpose |
-| --- | --- |
-| [Numerical records](Stable_Signature_reproducibility.zip) | Recorded proposals, scores and accepted IDs, registered truth, locked analysis files, exploratory outputs, paired Brier losses, figures and executable scripts |
-| [Feature inputs](Stable_Signature_feature_inputs.zip) | CA2 and FI2 feature arrays, the DV-G2 feature array and target IDs, 1,024 registered test keys, and two frozen seed-11 judge state dictionaries |
+| Download | Internal SHA-256 manifest | File map |
+| --- | --- | --- |
+| [1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_reproducibility.zip) | `SHA256SUMS` | `src/`, `scoring/`, `work_followup/`, `controls/`, `fi2a/`, `records/`, `work/results/`, `tables/`, figures and run instructions |
+| [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_feature_inputs.zip) | `FEATURE_SHA256SUMS` | CA2, FI2 and DV-G2 feature matrices, DV labels, test registry and primary I/J weights |
+| [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1/reproducibility/Stable_Signature_review_inputs.zip) | `REVIEW_SHA256SUMS` | Training features, ID and weight targets, seed-11 schedule and settings, saved controls, H2f2 prediction rows |
 
-We use float32 NPY arrays with 48 features per row. We use the row order of the corresponding query NPZ. CA2 and FI2 each contain four group arrays. The first dimensions are 40,000 and 50,000, respectively. The separate DV-G2 array contains 2,000 rows. The numerical record ZIP supplies the CA2/FI2 target arrays. The feature ZIP supplies the DV-G2 target array.
+We provide the [Supplementary Table S5 CSV](../tables/fi2_processing_contrasts.csv) in archive 1. Its order is processing condition, training seed and comparator. We use an empty confidence interval for strata with no discordant pairs. The columns `pair`, `id1`, `id2`, `t`, `alpha` and `job_b` in CA2/FI2 query files preserve source-pair order, labels, post-processing, blend weights and the single-source indicator. An absent second job has a negative index.
 
-The feature ZIP includes `FEATURE_SHA256SUMS`. The numerical ZIP includes `SHA256SUMS`. The GitHub repository includes checksums for both ZIP files.
+We preserve the historical evaluation lock. Its original input hashes are distinct from the release manifests. The portable analysis verifies extracted files and compares accepted decisions, thresholds and counts against the archived records. The original image-generation pipeline requires external data and checkpoints as described in the main README.
 
-[Execution commands and expected results](../README.md)
+## Original file digests
+
+We recorded the following SHA-256 digests before converting the original run files to portable records.
+
+- Protocol — `b5c1f9a79a1d6c6423674b3724b4454d274ad39ca3f6c77cf90b41dceef05797`
+- Evaluation lock — `07c6d3ac8b1e8075c0f353713526a265b425fd303d61e3752e353232df1013cc`
+
+We use the archive manifests for the extracted files. The portable copies omit local paths. Only the original files have the digests quoted in the Supplementary Note.

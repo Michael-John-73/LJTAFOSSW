@@ -1,0 +1,110 @@
+key,value,section,used_in
+study_id,"""prc_ss_two_source_limits""",가설_실험계획.md 제목,prc_ss/state.py;stages/_common.py;stages/approve.py;stages/control.py;stages/status.py
+protocol_version,"""hypothesis_rev4_design_v2_20261023""",가설_실험계획_변경기록.md,prc_ss/state.py;stages/_common.py;stages/approve.py;stages/control.py;stages/status.py
+paths.root,"""./work""",가설_실험계획.md §4–5; src/README.md,stages/_common.py;stages/e0_env_repro.py;stages/verify_results.py
+paths.ss_repo,"""./external/third_party/stable_signature""",가설_실험계획.md §4–5; src/README.md,env/setup_helpers.py;prc_ss/ss_official.py;stages/e0_env_repro.py
+paths.sd_ckpt,"""./external/models/sd2-1-base/v2-1_512-ema-pruned.ckpt""",가설_실험계획.md §4–5; src/README.md,env/setup_helpers.py;prc_ss/ss_official.py;stages/e0_env_repro.py
+paths.sd_diffusers,"""./external/hf_cache/hub/models--sd2-community--stable-diffusion-2-1-base/snapshots/4e63672c03103b6c636b8fb4119ba982469b2955""",가설_실험계획.md §4–5; src/README.md,env/setup_helpers.py;prc_ss/sd_gen.py;stages/e0_env_repro.py
+paths.extractor,"""./external/models/stable_signature/dec_48b_whit.torchscript.pt""",가설_실험계획.md §4–5; src/README.md,prc_ss/ss_official.py;stages/e0_env_repro.py
+paths.coco_captions,"""./external/coco/annotations/captions_train2017.json""",가설_실험계획.md §4–5; src/README.md,stages/e0_env_repro.py
+paths.coco_val_images,"""./external/coco/val2017""",가설_실험계획.md §4–5; src/README.md,stages/e0_env_repro.py
+paths.coco_val_instances,"""./external/coco/annotations/instances_val2017.json""",가설_실험계획.md §4–5; src/README.md,stages/e0_env_repro.py
+paths.ss_train_dir,"""./work/data/coco/ss_train""",가설_실험계획.md §4–5; src/README.md,prc_ss/ss_official.py;stages/e0_env_repro.py
+paths.ss_val_dir,"""./work/data/coco/ss_val""",가설_실험계획.md §4–5; src/README.md,prc_ss/ss_official.py;stages/e0_env_repro.py
+paths.manifests,"""./work/data/manifests""",가설_실험계획.md §4–5; src/README.md,stages/_common.py;stages/e0_env_repro.py;stages/e1_build_sources.py;stages/e2_features.py;stages/lock.py;stages/verify_results.py
+paths.latents,"""./work/data/latents""",가설_실험계획.md §4–5; src/README.md,prc_ss/manifests.py;stages/e1_build_sources.py
+paths.images,"""./work/data/images""",가설_실험계획.md §4–5; src/README.md,prc_ss/extract.py;stages/e0_env_repro.py;stages/e1_build_sources.py
+paths.features,"""./work/data/features""",가설_실험계획.md §4–5; src/README.md,prc_ss/extract.py;stages/e2_features.py
+paths.runs,"""./work/runs""",가설_실험계획.md §4–5; src/README.md,stages/_common.py;stages/e5_final.py;stages/verify_results.py
+paths.logs,"""./work/logs""",가설_실험계획.md §4–5; src/README.md,stages/_common.py;stages/status.py;stages/verify_results.py
+paths.state,"""./work/state""",가설_실험계획.md §4–5; src/README.md,env/setup_helpers.py;stages/_common.py;stages/approve.py;stages/control.py;stages/e0_env_repro.py;stages/e1_build_sources.py;stages/e2_features.py;stages/e3_train_judges.py;stages/e4_calibrate.py;stages/e5_final.py;stages/e6_h2.py;stages/lock.py;stages/status.py;stages/verify_results.py
+seeds.master,20261006,"가설_실험계획.md §3 (반복), §6",prc_ss/manifests.py;stages/e0_env_repro.py
+seeds.ss_finetune,0,"가설_실험계획.md §3 (반복), §6",prc_ss/ss_official.py
+seeds.judges,"[11, 22, 33]","가설_실험계획.md §3 (반복), §6",prc_ss/methods.py;stages/e0_env_repro.py;stages/e3_train_judges.py;stages/e5_final.py
+seeds.primary_judge_seed,11,"가설_실험계획.md §3 (반복), §6",stages/e3_train_judges.py;stages/e4_calibrate.py;stages/e5_final.py;stages/e6_h2.py;stages/verify_results.py
+seeds.bootstrap,20261024,"가설_실험계획.md §3 (반복), §6",prc_ss/h2.py;stages/e5_final.py
+generation.resolution,512,가설_실험계획.md §4,prc_ss/sd_gen.py;prc_ss/ss_official.py
+generation.guidance_scale,3.0,가설_실험계획.md §4,prc_ss/sd_gen.py
+generation.steps,50,가설_실험계획.md §4,prc_ss/sd_gen.py;prc_ss/ss_official.py;prc_ss/train.py;stages/e0_env_repro.py;stages/e3_train_judges.py
+generation.scheduler,"""DDIM""",가설_실험계획.md §4,prc_ss/sd_gen.py
+generation.latent_scaling_factor,0.18215,가설_실험계획.md §4,prc_ss/ss_official.py;stages/e0_env_repro.py
+generation.e0_prompts,64,가설_실험계획.md §4,prc_ss/manifests.py
+ss_official.batch_size,4,가설_실험계획.md §4 (공식 train() 기본값),prc_ss/ss_official.py
+ss_official.img_size,256,가설_실험계획.md §4 (공식 train() 기본값),prc_ss/ss_official.py
+ss_official.loss_i,"""watson-vgg""",가설_실험계획.md §4 (공식 train() 기본값),prc_ss/ss_official.py
+ss_official.loss_w,"""bce""",가설_실험계획.md §4 (공식 train() 기본값),prc_ss/ss_official.py
+ss_official.lambda_i,0.2,가설_실험계획.md §4 (공식 train() 기본값),prc_ss/ss_official.py
+ss_official.lambda_w,1.0,가설_실험계획.md §4 (공식 train() 기본값),prc_ss/ss_official.py
+ss_official.optimizer,"""AdamW,lr=5e-4""",가설_실험계획.md §4 (공식 train() 기본값),prc_ss/ss_official.py
+ss_official.steps,100,가설_실험계획.md §4 (공식 train() 기본값),prc_ss/sd_gen.py;prc_ss/ss_official.py;prc_ss/train.py;stages/e0_env_repro.py;stages/e3_train_judges.py
+ss_official.warmup_steps,20,가설_실험계획.md §4 (공식 train() 기본값),prc_ss/ss_official.py
+ss_official.num_bits,48,가설_실험계획.md §4 (공식 train() 기본값),prc_ss/ss_official.py
+ss_official.log_freq,10,가설_실험계획.md §4 (공식 train() 기본값),prc_ss/ss_official.py
+ss_official.save_img_freq,1000,가설_실험계획.md §4 (공식 train() 기본값),prc_ss/ss_official.py
+ss_official.train_images,500,가설_실험계획.md §4 (공식 train() 기본값),stages/e0_env_repro.py
+ss_official.val_images,1000,가설_실험계획.md §4 (공식 train() 기본값),prc_ss/ss_official.py;stages/e0_env_repro.py
+ss_official.official_val_keys,16,가설_실험계획.md §4 (공식 train() 기본값),stages/e0_env_repro.py;stages/e1_build_sources.py
+ss_official.light_val_images,64,가설_실험계획.md §4 (공식 train() 기본값),prc_ss/ss_official.py
+keys.registered,1024,가설_실험계획.md §5.1,prc_ss/extract.py;prc_ss/manifests.py;stages/_common.py;stages/e0_env_repro.py;stages/e1_build_sources.py
+keys.unregistered,128,가설_실험계획.md §5.1,prc_ss/manifests.py;stages/e1_build_sources.py
+keys.bits,48,가설_실험계획.md §5.1,prc_ss/manifests.py
+splits.TR,20000,가설_실험계획.md §5.1,prc_ss/extract.py;prc_ss/manifests.py;prc_ss/state.py
+splits.DV,4000,가설_실험계획.md §5.1,prc_ss/manifests.py;prc_ss/state.py;stages/e2_features.py
+splits.CA,40000,가설_실험계획.md §5.1,prc_ss/manifests.py;prc_ss/state.py;stages/e2_features.py
+splits.FI,20000,가설_실험계획.md §5.1,prc_ss/manifests.py;prc_ss/state.py;stages/e2_features.py;stages/e4_calibrate.py
+splits.H2d,4000,가설_실험계획.md §5.1,prc_ss/manifests.py;prc_ss/state.py;stages/e2_features.py;stages/e6_h2.py
+splits.H2f,4000,가설_실험계획.md §5.1,prc_ss/extract.py;prc_ss/manifests.py;prc_ss/state.py;stages/e2_features.py;stages/e6_h2.py
+combo_buckets,"{""TR"": 0.7, ""DV"": 0.1, ""CA"": 0.1, ""FI"": 0.1}",가설_실험계획.md §5.1,prc_ss/manifests.py
+decode_jobs.TR,"{""D0"": 8000, ""registered"": 20000, ""unregistered"": 4000}",가설_실험계획.md §5.2,prc_ss/extract.py;prc_ss/manifests.py;prc_ss/state.py
+decode_jobs.DV,"{""D0"": 4000, ""registered"": 4000, ""unregistered"": 3000}",가설_실험계획.md §5.2,prc_ss/manifests.py;prc_ss/state.py;stages/e2_features.py
+decode_jobs.CA,"{""D0"": 40000, ""registered"": 40000, ""unregistered"": 30000}",가설_실험계획.md §5.2,prc_ss/manifests.py;prc_ss/state.py;stages/e2_features.py
+decode_jobs.FI,"{""D0"": 20000, ""registered"": 20000, ""unregistered"": 15000}",가설_실험계획.md §5.2,prc_ss/manifests.py;prc_ss/state.py;stages/e2_features.py;stages/e4_calibrate.py
+decode_jobs.H2d,"{""D0"": 0, ""registered"": 4000, ""unregistered"": 0}",가설_실험계획.md §5.2,prc_ss/manifests.py;prc_ss/state.py;stages/e2_features.py;stages/e6_h2.py
+decode_jobs.H2f,"{""D0"": 0, ""registered"": 4000, ""unregistered"": 0}",가설_실험계획.md §5.2,prc_ss/extract.py;prc_ss/manifests.py;prc_ss/state.py;stages/e2_features.py;stages/e6_h2.py
+conditions.main_alpha,"[0.2, 0.35, 0.5, 0.65, 0.8]",가설_실험계획.md §5.4,prc_ss/manifests.py
+conditions.main_T,"[""none"", ""jpeg80"", ""jpeg50"", ""resize05""]",가설_실험계획.md §5.4,prc_ss/manifests.py;stages/e2_features.py
+conditions.map_alpha,"[0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95]",가설_실험계획.md §5.4,prc_ss/manifests.py;stages/e2_features.py
+conditions.h2_T,"[""jpeg35"", ""resize05_jpeg50""]",가설_실험계획.md §5.4,prc_ss/manifests.py;stages/e2_features.py
+conditions.bank_alpha_range,"[0.2, 0.8]",가설_실험계획.md §5.4,prc_ss/manifests.py
+conditions.bank_alpha_bins,"[[0.2, 0.4], [0.4, 0.6], [0.6, 0.8]]",가설_실험계획.md §5.4,prc_ss/manifests.py
+bank.per_task,5000,가설_실험계획.md §5.5,prc_ss/manifests.py
+bank.source_groups,4,가설_실험계획.md §5.5,prc_ss/manifests.py
+bank.s_mix,"{""2"": 0.5, ""1"": 0.3, ""0"": 0.2}",가설_실험계획.md §5.5,prc_ss/manifests.py
+judges.candidates_L,32,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,prc_ss/judges.py;prc_ss/methods.py;stages/e0_env_repro.py;stages/e3_train_judges.py
+judges.token_hidden,128,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,prc_ss/judges.py
+judges.token_out,64,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,prc_ss/judges.py
+judges.pair_hidden,128,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,prc_ss/judges.py
+judges.ratio_hidden,32,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,prc_ss/judges.py
+judges.ratio_loss_weight,0.1,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,prc_ss/live.py;prc_ss/train.py;stages/e0_env_repro.py;stages/e3_train_judges.py
+judges.capacity_tolerance,0.05,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,prc_ss/judges.py
+judges.fomaml.tasks_per_step,4,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,stages/e3_train_judges.py
+judges.fomaml.support,8,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,prc_ss/train.py;stages/e3_train_judges.py
+judges.fomaml.query,4,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,prc_ss/train.py;stages/e3_train_judges.py
+judges.fomaml.inner_lr,0.05,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,prc_ss/live.py;prc_ss/train.py
+judges.fomaml.inner_steps,1,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,prc_ss/train.py
+judges.fomaml.outer_lr,0.001,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,prc_ss/live.py;prc_ss/train.py
+judges.fomaml.steps,4000,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,prc_ss/sd_gen.py;prc_ss/ss_official.py;prc_ss/train.py;stages/e0_env_repro.py;stages/e3_train_judges.py
+judges.rls_lambdas,"[0.0, 0.01, 0.02, 0.05, 0.1, 0.2]",가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,stages/e3_train_judges.py
+judges.flops_tolerance,0.1,가설_실험계획.md §6; 기여도_입증_실험보완.md §4–5,stages/e3_train_judges.py
+calibration.target_rate,0.001,가설_실험계획.md §7; 기여도_입증_실험보완.md §9,stages/e5_final.py
+calibration.max_errors_per_group,2,가설_실험계획.md §7; 기여도_입증_실험보완.md §9,stages/e4_calibrate.py
+calibration.h1_family_size,12,가설_실험계획.md §7; 기여도_입증_실험보완.md §9,stages/e5_final.py
+calibration.aux_family_size,80,가설_실험계획.md §7; 기여도_입증_실험보완.md §9,stages/e5_final.py
+calibration.alpha,0.05,가설_실험계획.md §7; 기여도_입증_실험보완.md §9,prc_ss/extract.py;prc_ss/manifests.py;stages/e5_final.py;stages/e6_h2.py
+statistics.bootstrap,20000,가설_실험계획.md §8,prc_ss/h2.py;stages/e5_final.py
+statistics.permutation,20000,가설_실험계획.md §8,prc_ss/h2.py
+statistics.holm_alpha,0.05,가설_실험계획.md §8,stages/e6_h2.py
+statistics.target_margin_pp,5.0,가설_실험계획.md §8,stages/e4_calibrate.py;stages/e5_final.py
+h2.l2,1.0,"가설_실험계획.md §3, §8",stages/e6_h2.py
+h2.brier_margin,0.02,"가설_실험계획.md §3, §8",prc_ss/h2.py
+h2.ece_bins,10,"가설_실험계획.md §3, §8",prc_ss/h2.py
+h2.ece_max,0.05,"가설_실험계획.md §3, §8",prc_ss/h2.py
+h2.min_class_pairs,50,"가설_실험계획.md §3, §8",stages/e6_h2.py
+e0_gate.vae_max_abs_diff,0.001,가설_실험계획.md §9,stages/e0_env_repro.py
+e0_gate.extractor_max_abs_diff,0.0001,가설_실험계획.md §9,stages/e0_env_repro.py
+e0_gate.bit_acc_min,0.95,가설_실험계획.md §9,stages/e0_env_repro.py
+e0_gate.psnr_range,"[28.0, 32.0]",가설_실험계획.md §9,stages/e0_env_repro.py
+e0_gate.ssim_min,0.85,가설_실험계획.md §9,stages/e0_env_repro.py
+e0_gate.storage_margin_gb,20.0,가설_실험계획.md §9,stages/e0_env_repro.py
+gpu.vram_fraction,0.85,src/README.md (VRAM 자동 배치),stages/e0_env_repro.py;stages/e1_build_sources.py;stages/e2_features.py;stages/e3_train_judges.py
+gpu.batch_candidates,"[1, 2, 4, 8, 16, 32, 64, 128, 256, 512]",src/README.md (VRAM 자동 배치),stages/e0_env_repro.py;stages/e2_features.py

@@ -1,0 +1,53 @@
+[
+  {
+    "method": "J",
+    "L": 128,
+    "sets": 8257,
+    "tau": -0.054677948355674744,
+    "wrong_G0": 0,
+    "wrong_G1": 2,
+    "wrong_G2": 2,
+    "covered": 23019,
+    "proposed": 5108,
+    "exact": 2254,
+    "empty": 44378,
+    "pairs": 2256,
+    "wrong_G3": 6,
+    "max_upper": 0.00038524295711909323,
+    "review_family": 116
+  },
+  {
+    "method": "I",
+    "L": 128,
+    "sets": 8257,
+    "tau": 5.603255748748779,
+    "wrong_G0": 1,
+    "wrong_G1": 0,
+    "wrong_G2": 1,
+    "covered": 23019,
+    "proposed": 4723,
+    "exact": 134,
+    "empty": 15110,
+    "pairs": 135,
+    "wrong_G3": 12,
+    "max_upper": 0.0005689368694748662,
+    "review_family": 116
+  },
+  {
+    "method": "LS_0.20",
+    "L": 128,
+    "sets": 8257,
+    "tau": 0.1232563853263855,
+    "wrong_G0": 2,
+    "wrong_G1": 1,
+    "wrong_G2": 0,
+    "covered": 23019,
+    "proposed": 3797,
+    "exact": 844,
+    "empty": 29387,
+    "pairs": 844,
+    "wrong_G3": 0,
+    "max_upper": 0.0002445007592085033,
+    "review_family": 116
+  }
+]
