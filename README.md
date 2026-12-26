@@ -36,6 +36,18 @@ We report the primary seed (11) on 50,000 FI2-G2 pairs. The gain is joint recove
 
 We locked λ=0.20 using pre-threshold exact-set accuracy across all groups on the original development data. For the G2-selected baseline, we screened 23 penalties from 0 to 1.00 using split CA2 FAR bounds and ranked the eligible penalties by calibrated DV-G2 exact recovery. Six values (0, 0.005, 0.01, 0.02, 0.03 and 0.04) tied at 65 of 2,000 pairs. We selected the smallest. All six had a full-CA2 threshold of 0.166887 to six decimals. A pair can reproduce a singleton fit by giving its second member zero weight, so the winning margin of a singleton is at most λ. None of these six cutoffs allows a singleton to pass. On the reused FI2 queries, the G2-selected baseline led the joint judge by 0.180 points at seed 33. [Development penalty grid](tables/c6_development_grid.csv) · [Paired effects](tables/paired_comparisons.csv)
 
+### Paired counts for the exploratory λ=0 comparison
+
+We compared the joint rule and the G2-selected baseline on the same 50,000 FI2-G2 queries. We counted a pair as discordant when only one rule recovered both keys. We applied Holm adjustment across these three two-sided exact McNemar tests separately from the eight prespecified tests.
+
+| Training seed | Joint only (u) | G2-selected only (v) | Gain (percentage points) | Raw P | Holm-adjusted P |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 11 | 914 | 305 | +1.218 | 5.814 × 10⁻⁷¹ | 1.163 × 10⁻⁷⁰ |
+| 22 | 1,086 | 311 | +1.550 | 9.931 × 10⁻¹⁰¹ | 2.979 × 10⁻¹⁰⁰ |
+| 33 | 461 | 551 | −0.180 | 5.122 × 10⁻³ | 5.122 × 10⁻³ |
+
+For each seed we summed `joint_only` and `comparator_only` across the four `G2_selected_LS` rows of the [processing table](tables/fi2_processing_contrasts.csv). The gain is 100 × (u − v) / 50,000. Archive 1 contains the full counts and probabilities in `controls/c6/results.json`. The reversal at seed 33 leaves the exploratory comparison inconclusive under the cross-seed direction criterion. The locked C6-F comparison uses λ=0.20.
+
 ### Recovery by processing condition and training seed
 
 We matched the stored FI2-G2 outcomes by source pair. Each pair has one processing condition. The table gives exact pair counts. Both least-squares rules use the same outputs across training seeds.
@@ -55,9 +67,11 @@ The joint rule exceeded the independent rule in 11 of 12 seed-by-condition compa
 
 At seed 11 we recovered both IDs on 14.669% of unprocessed blends and 1.066% of compressed or resized blends with the joint judge. In the original RTX 5080 measurements, training this judge took 259.7 seconds. Neither least-squares rule requires judge training. Median batch-one latency through proposal generation was 10.37 ms for the joint judge and 9.95 ms for locked least squares.
 
-We observed a trade-off between recovering the full pair and obtaining a correct lead. The joint judge abstained on 71.302%, 72.630% and 95.938% of G2 queries at seeds 11, 22 and 33. Withholding nonempty proposals accounted for 11,484 of the 12,318 additional abstentions between seeds 11 and 33. Both weights and cutoffs varied across seeds. At seed 11, independent decisions returned at least one correct ID without a false ID on 69.774% of G2 queries, compared with 28.696% for the joint judge, 45.932% for the locked baseline and 3.264% for the G2-selected baseline. We report this lead rate separately from exact recovery. [Attribution evidence](figures/figure_05_attribution_evidence.pdf) · [Illustrated failure cases](figures/figure_06_failure_examples.pdf) · [Decision sensitivity](figures/figure_07_decision_sensitivity.pdf)
+The 150.693 GFLOPs reported for least squares in Supplementary Table S3 exclude the solver arithmetic included in the timing. We evaluate 529 sets at list size 32, comprising one empty set, 32 singletons and 496 pairs. Given the inner products and fixed constants, we count 55 scalar operations per pair in [`nnls2`](src/prc_ss/cands.py) during shared candidate preparation. We count 10 for the determinant and coefficients, 2 for the boundary fits, 3 × 14 for the residuals and 1 for normalization. This gives 27,280 operations per query when each addition, subtraction, multiplication and division counts once. We exclude comparisons and selection. This source-level estimate does not measure GPU instructions.
 
-The original H1 and H2 tests remain inconclusive. In the follow-up, C1-F, C2-F, C4-F and C5-F met their support criteria. C3-F and H2-F remain inconclusive. The explanatory model's estimated 8.708% Brier loss reduction on H2f2 did not recur in the secondary FI2 analysis, where loss increased by 7.12%.
+We observed a trade-off between recovering the full pair and obtaining a correct lead. The joint judge abstained on 71.302%, 72.630% and 95.938% of G2 queries at seeds 11, 22 and 33. Withholding nonempty proposals accounted for 11,484 of the 12,318 additional abstentions between seeds 11 and 33. Both weights and cutoffs varied across seeds. We evaluated all three fits on the same FI2 queries, so the differences do not establish how much future training runs will vary. At seed 11, independent decisions returned at least one correct ID without a false ID on 69.774% of G2 queries, compared with 28.696% for the joint judge, 45.932% for the locked baseline and 3.264% for the G2-selected baseline. We report this lead rate separately from exact recovery. [Attribution evidence](figures/figure_05_attribution_evidence.pdf) · [Illustrated failure cases](figures/figure_06_failure_examples.pdf) · [Decision sensitivity](figures/figure_07_decision_sensitivity.pdf)
+
+The original H1 and H2 tests remain inconclusive. In the follow-up, C1-F, C2-F, C4-F and C5-F met their support criteria. C3-F and H2-F remain inconclusive. We applied Holm adjustment to the seven recovery tests in Table 2 and the H2-F Brier loss test together. For H2-F, the adjusted P value was 0.4973. We computed the gains in Supplementary Table S6 from the unrounded pair-mean losses in `work_followup/ss_overlap_followup_v1/h2/evaluation.json` in archive 1. We rounded only the displayed values. The estimated 8.708% reduction on H2f2 did not recur in the secondary FI2 analysis, where loss increased by 7.12%.
 
 ## 3. Numerical audit records
 
@@ -164,6 +178,8 @@ python work_followup/paper_review/table_s5.py
 [outputs.py](work_followup/paper_review/outputs.py) reuses the archived scores and the original cutoffs to partition outcomes by group, processing and blend weight. We resample CA2 2,000 times with seed 20261218 and hold FI2 scores fixed. The outputs are `fi2_strata.csv`, `fi2_g2_outputs.csv` and `ca2_sensitivity.json` under `replay_outputs/tables/`. The separate S5 calculation resamples FI2 pairs within each processing condition. We report pointwise intervals in the [36-row CSV](tables/fi2_processing_contrasts.csv).
 
 ### Decision controls using saved weights
+
+We trained the joint rule with 32 candidates. At inference we varied the list size and recalibrated each cutoff on CA2. Moving from 32 to 128 candidates brought both true keys into 8,379 more lists and yielded 13 additional exact recoveries. Abstention rose from 71.302% to 88.756%. Changing list size also changes rank inputs, pooled features and normalization. We cannot infer how a model trained with 128 candidates would perform.
 
 After extracting archive 2 as in Section 6, we add archive 3 to the same directory. We evaluate the candidate lists, penalty grid and stored feature ablations without retraining.
 
