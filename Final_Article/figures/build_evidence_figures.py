@@ -311,7 +311,7 @@ def coverage_by_rank():
             markersize=3.7, markeredgewidth=1.21, clip_on=False)
     ax.scatter([32], [cover[2]], color=TEAL, s=32, linewidths=1.21, zorder=3)
     ax.axvline(32, color=TEAL, linewidth=1.21, linestyle=":")
-    ax.annotate("29.28% at L = 32", xy=(32, cover[2]), xytext=(14, 63),
+    ax.annotate("29.28% at L = 32", xy=(32, cover[2]), xytext=(48, 67),
                 color=TEAL, fontsize=7.4,
                 arrowprops={"arrowstyle": "->", "color": TEAL, "linewidth": 1.21})
     ax.set_xticks(sizes, ["8", "16", "32", "64", "128", "1,024"])
