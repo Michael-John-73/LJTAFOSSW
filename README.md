@@ -1,6 +1,6 @@
 # Limits of joint two-source attribution in blended Stable Signature images
 
-We ask how often we can identify both contributors to a fully overlapped blend of two independently watermarked images while keeping the false-attribution rate (FAR) within 0.1% in each query group. We use a frozen 48-bit Stable Signature extractor and 1,024 registered keys. We evaluate exact recovery of the unordered pair from one image. Detecting a watermark or identifying just one contributor leaves the two-source question unresolved.
+We ask whether the rule that most often recovers both source IDs also gives the best chance of identifying at least one source without naming an absent one. We blend two independently generated images with different content across the entire frame. From one blend, a frozen Stable Signature extractor produces a single score vector. We rank 1,024 registered 48-bit keys and compare the rules on the same 32 candidates under a 0.1% false-attribution rate (FAR) limit for the sampled mixture in each query group.
 
 [1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/main/reproducibility/Stable_Signature_reproducibility.zip) · [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_feature_inputs.zip) · [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_review_inputs.zip)
 
@@ -35,6 +35,20 @@ We report the primary seed (11) on 50,000 FI2-G2 pairs. The gain is joint recove
 | Exploratory C6-F, G2-selected baseline (λ=0) | 2,241 (4.482%) | 1,632 (3.264%) | +1.218 | Inconclusive across seeds |
 
 We locked λ=0.20 using pre-threshold exact-set accuracy across all groups on the original development data. For the G2-selected baseline, we screened 23 penalties from 0 to 1.00 using split CA2 FAR bounds and ranked the eligible penalties by calibrated DV-G2 exact recovery. Six values (0, 0.005, 0.01, 0.02, 0.03 and 0.04) tied at 65 of 2,000 pairs. We selected the smallest. All six had a full-CA2 threshold of 0.166887 to six decimals. A pair can reproduce a singleton fit by giving its second member zero weight, so the winning margin of a singleton is at most λ. None of these six cutoffs allows a singleton to pass. On the reused FI2 queries, the G2-selected baseline led the joint judge by 0.180 points at seed 33. [Development penalty grid](tables/c6_development_grid.csv) · [Paired effects](tables/paired_comparisons.csv)
+
+### Where the recovery gap arises
+
+At seed 11, the joint rule recovered 2,157 more pairs than the independent rule on 50,000 FI2-G2 blends. The gain was 4.314 percentage points (95% confidence interval 4.134–4.492). The shared candidate list contained both keys in only 14,640 blends (29.28%).
+
+| Stage at seed 11 | Joint | Independent | Locked baseline (λ=0.20) |
+| --- | ---: | ---: | ---: |
+| Correct pairs proposed | 4,946 | 4,726 | 3,764 |
+| Correct proposals withheld as pairs | 2,705 | 4,642 | 2,924 |
+| Exact pairs returned | 2,241 | 84 | 840 |
+
+We count a correct proposal as withheld if the rule returns fewer than two IDs. The independent rule can still return one correct ID in such cases. The joint rule proposed 220 more correct pairs and withheld 1,937 fewer than the independent rule. The second difference accounts for 89.8% of the net gain. The two rules can propose different pairs on a given blend, so these aggregate counts cannot isolate the causal effect of the acceptance rule. Against the locked baseline, the joint rule gained 1,401 pairs through 1,182 more correct proposals and 219 fewer withheld pairs.
+
+The joint rule returned 2,242 pairs, of which 2,241 were correct (99.955% precision). Across all 50,000 blends, it recovered both IDs in 4.482%. When a single correct ID without any false ID also counted as success, the independent rule led by 69.774% to 28.696%. We report this second comparison descriptively. [G2 outputs](tables/fi2_g2_outputs.csv) · [Stage counts and paired outcomes](recount.py)
 
 ### Paired counts for the exploratory pair-only control
 
@@ -81,7 +95,7 @@ At seed 11 we recovered both IDs on 14.669% of unprocessed blends and 1.066% of 
 
 The 150.693 GFLOPs reported for least squares in Supplementary Table S3 exclude the solver arithmetic included in the timing. We evaluate 529 sets at list size 32, comprising one empty set, 32 singletons and 496 pairs. Given the inner products and fixed constants, we count 55 scalar operations per pair in [`nnls2`](src/prc_ss/cands.py) during shared candidate preparation. We count 10 for the determinant and coefficients, 2 for the boundary fits, 3 × 14 for the residuals and 1 for normalization. This gives 27,280 operations per query when each addition, subtraction, multiplication and division counts once. We exclude comparisons and selection. This source-level estimate does not measure GPU instructions.
 
-We observed a trade-off between recovering the full pair and obtaining a correct lead. The joint judge abstained on 71.302%, 72.630% and 95.938% of G2 queries at seeds 11, 22 and 33. Withholding nonempty proposals accounted for 11,484 of the 12,318 additional abstentions between seeds 11 and 33. Both weights and cutoffs varied across seeds. We evaluated all three fits on the same FI2 queries, so the differences do not establish how much future training runs will vary. At seed 11, independent decisions returned at least one correct ID without a false ID on 69.774% of G2 queries, compared with 28.696% for the joint judge, 45.932% for the locked baseline and 3.264% for the G2-selected baseline. We report this lead rate separately from exact recovery. [Attribution evidence](figures/figure_05_attribution_evidence.pdf) · [Illustrated failure cases](figures/figure_06_failure_examples.pdf) · [Decision sensitivity](figures/figure_07_decision_sensitivity.pdf)
+The joint judge abstained on 71.302%, 72.630% and 95.938% of G2 queries at seeds 11, 22 and 33. Withholding nonempty proposals accounted for 11,484 of the 12,318 additional abstentions between seeds 11 and 33. Both weights and cutoffs varied across seeds. We evaluated all three fits on the same FI2 queries, so the differences do not establish how much future training runs will vary. At seed 11, the locked baseline supplied a reliable lead in 45.932% of G2 queries. The G2-selected baseline could return only pairs or abstain, so its lead rate equalled its exact recovery rate of 3.264%. [Attribution evidence](figures/figure_05_attribution_evidence.pdf) · [Illustrated failure cases](figures/figure_06_failure_examples.pdf) · [Decision sensitivity](figures/figure_07_decision_sensitivity.pdf)
 
 The original H1 and H2 tests remain inconclusive. In the follow-up, C1-F, C2-F, C4-F and C5-F met their support criteria. C3-F and H2-F remain inconclusive. We applied Holm adjustment to the seven recovery tests in Table 2 and the H2-F Brier loss test together. For H2-F, the adjusted P value was 0.4973. We computed the gains in Supplementary Table S6 from the unrounded pair-mean losses in `work_followup/ss_overlap_followup_v1/h2/evaluation.json` in archive 1. We rounded only the displayed values. The estimated 8.708% reduction on H2f2 did not recur in the secondary FI2 analysis, where loss increased by 7.12%.
 
@@ -135,6 +149,8 @@ We activate the environment with `. .\.venv\Scripts\Activate.ps1` in PowerShell 
 ### Locked evaluation and pair-only acceptance
 
 We read one row per source pair in each CA2/FI2 group. The arrays `G2_ids` and `G2_score` hold the two proposed IDs and scores. `G2_out` holds the accepted IDs. An ID of −1 marks an empty slot. We calculate each group's second-largest score among erroneous proposals, take the maximum of the four group cutoffs, and apply a strict `score > cutoff` rule. We then count the correct pairs and wrongly attributed queries on FI2. For the pair-only control, we assign the smaller of the two independent logits to both IDs and repeat calibration without retraining. [Locked recount](recount.py) · [Control replay](recount_controls.py)
+
+In the output of `python recount.py`, we read the number of queries with both true keys on the candidate list from `G2_shortlist_included`. Under `comparisons`, the `H1-F` and `C6-F` entries give the differences in correct proposals (`proposals`), the reduction in withheld correct pairs (`fewer_losses`) and their sum (`net`). For H1-F, the paired outcomes give the same net gain. Only the joint rule recovered the pair on 2,158 queries, and only the independent rule did so on one.
 
 ### Reconstruct the processing comparisons in Supplementary Table S5
 
