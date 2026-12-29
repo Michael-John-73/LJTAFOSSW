@@ -62,7 +62,7 @@ def arrow(ax, center_x, y):
     half_length = 0.043 / 2
     ax.add_patch(FancyArrowPatch(
         (center_x - half_length, y), (center_x + half_length, y),
-        arrowstyle="-|>", mutation_scale=10, linewidth=0.9,
+        arrowstyle="-|>", mutation_scale=10, linewidth=1.80,
         color=MUTED, shrinkA=1, shrinkB=1,
     ))
 
@@ -112,7 +112,7 @@ def framework():
         return ax
 
     ax = panel(0.492, 1.0, 2)
-    ax.text(0.035, 0.94, "A   From two generated sources to one query",
+    ax.text(0.035, 0.94, "a   From two generated sources to one query",
             color=INK, fontsize=10.2, fontweight="bold")
     ax.text(0.97, 0.94, f"Original FI-G2, pair {pair}  |  SD 2.1 + Stable Signature",
             color=MUTED, fontsize=7.8, ha="right")
@@ -133,7 +133,7 @@ def framework():
     arrow(ax, 0.7205, 0.731)
 
     ax = panel(0.169, 0.492, 1)
-    ax.text(0.035, 0.463, "B   Compare decisions on the same recorded features",
+    ax.text(0.035, 0.463, "b   Compare decisions on the same recorded features",
             color=INK, fontsize=10.2, fontweight="bold", va="center")
     step_label(ax, 0.169, 0.312, "Frozen 48-bit extractor",
                "48 recorded feature coordinates")
@@ -157,7 +157,7 @@ def framework():
     arrow(ax, 0.6370, 0.312)
 
     ax = panel(0.0, 0.169, 0)
-    ax.text(0.035, 0.137, "C   Locked confirmation",
+    ax.text(0.035, 0.137, "c   Locked confirmation",
             color=INK, fontsize=10.2, fontweight="bold")
     ax.text(0.036, 0.056,
             "CA2  |  40,000 pairs per group", fontsize=8.0, color=BLUE, fontweight="bold")
@@ -177,13 +177,13 @@ def source_accuracy(ax):
     x = [float(row["alpha"]) for row in rows]
     for source, color, style in [("A", BLUE, "-"), ("B", ORANGE, "--")]:
         y = [100.0 * float(row[f"bit_acc_{source}"]) for row in rows]
-        ax.plot(x, y, color=color, linestyle=style, linewidth=1.65, label=f"Source {source}")
-    ax.axhline(50, color="#8b969e", linewidth=0.7, linestyle=":")
+        ax.plot(x, y, color=color, linestyle=style, linewidth=1.85, label=f"Source {source}")
+    ax.axhline(50, color="#8b969e", linewidth=1.44, linestyle=":")
     ax.set(xlabel=r"Blend ratio $\alpha$", ylabel="Bit accuracy (%)",
-           xlim=(0.05, 0.95), ylim=(47, 102))
-    ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=6.8,
-              handlelength=1.4, columnspacing=0.9, handletextpad=0.5)
-    ax.set_title("A  Source evidence before post-processing", loc="left", fontweight="bold")
+           xlim=(0.05, 0.95), ylim=(47, 110), xticks=[0.1, 0.3, 0.5, 0.7, 0.9], yticks=[50, 60, 70, 80, 90, 100])
+    ax.legend(frameon=False, loc="upper center", ncol=2, fontsize=9.35,
+              handlelength=1.2, columnspacing=0.65, handletextpad=0.35, borderaxespad=0.18, borderpad=0.15)
+    ax.set_title("a  Bit accuracy before processing", loc="left", fontsize=10.75, fontweight="bold", pad=8)
 
 
 def similarity(ax):
@@ -193,12 +193,12 @@ def similarity(ax):
         ("R_LS", "Locked LS", ORANGE, "^"),
     ]:
         ax.plot(range(5), [100 * row["rate"] for row in data[method]], marker=marker,
-                linewidth=1.5, markersize=3.5, color=color, label=label)
-    ax.set_xticks(range(5), ["<.0625", ".0625–.125", ".125–.1875", ".1875–.25", "≥.25"],
-                  fontsize=6.6)
-    ax.set(xlabel=r"Absolute key correlation $\rho$", ylabel="Exact recovery (%)", ylim=(0, 5.25))
-    ax.legend(frameon=False, loc="upper right", fontsize=7.0)
-    ax.set_title("B  Exact recovery by key similarity", loc="left", fontweight="bold")
+                linewidth=1.72, markersize=4.6, markeredgewidth=1.44, color=color, label=label)
+    ax.set_xticks(range(5), ["<.0625", ".0625–\n.125", ".125–\n.1875", ".1875–\n.25", "≥.25"],
+                  fontsize=9.4)
+    ax.set(xlabel=r"Absolute key correlation $\rho$", ylabel="Exact recovery (%)", ylim=(-0.20, 5.35), yticks=[0, 1, 2, 3, 4, 5])
+    ax.legend(frameon=True, edgecolor="none", facecolor="white", framealpha=0.97, loc="upper right", fontsize=9.4, handlelength=1.35, handletextpad=0.45, borderaxespad=0.25, borderpad=0.1, labelspacing=0.2)
+    ax.set_title("b  Recovery by key similarity", loc="left", fontsize=10.75, fontweight="bold", pad=8)
 
 
 def paired_evidence(ax):
@@ -209,14 +209,14 @@ def paired_evidence(ax):
             y = 5 - (index * 3 + j)
             mean, low, high = (100 * value for value in (sample["diff"], *sample["ci95"]))
             ax.errorbar(mean, y, xerr=[[mean - low], [high - mean]], marker="o",
-                        markersize=4.3, linewidth=1.3, capsize=2.7, linestyle="none",
+                        markersize=5.2, markeredgewidth=1.48, linewidth=1.7, capsize=3.4, capthick=1.48, linestyle="none",
                         color=(TEAL, BLUE, ORANGE)[j])
     ax.set_yticks(range(5, -1, -1), [
         "H1-F, seed 11", "seed 22", "seed 33", "C6-F, seed 11", "seed 22", "seed 33",
     ])
-    ax.axvline(0, color="#7c8791", linestyle=":", linewidth=0.85)
-    ax.set(xlabel="Paired gain in exact recovery (percentage points)", xlim=(-0.2, 5.15))
-    ax.set_title("C  Locked contrasts and 95% CIs", loc="left", fontweight="bold")
+    ax.axvline(0, color="#7c8791", linestyle=":", linewidth=1.48)
+    ax.set(xlabel="Paired gain (percentage points)", xlim=(-0.2, 5.15), ylim=(-0.45, 5.45), xticks=range(6))
+    ax.set_title("c  Locked contrasts and 95% CIs", loc="left", fontsize=10.75, fontweight="bold", pad=8)
 
 
 def failure_stages(ax):
@@ -242,26 +242,31 @@ def failure_stages(ax):
             left += width
     ax.set_yticks([0, 1, 2], ["Joint", "Independent", "Locked LS"])
     ax.invert_yaxis()
-    ax.set(xlabel="Share of the 50,000 FI2-G2 queries (%)", xlim=(0, 100))
-    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0, -0.66),
-              ncol=2, fontsize=6.9, handlelength=1.1)
-    ax.set_title("D  Where the recovery attempts end", loc="left", fontweight="bold")
+    ax.set(xlabel="Share of FI2-G2 queries (%)", xlim=(0, 100), xticks=range(0, 101, 20))
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.41, -0.41),
+              ncol=2, fontsize=9.25, columnspacing=0.85, handlelength=1.1, handletextpad=0.35, borderaxespad=0, borderpad=0.1, labelspacing=0.26)
+    ax.set_title("d  Where recovery ends", loc="left", fontsize=10.75, fontweight="bold", pad=8)
 
 
 def evidence():
-    fig, axes = plt.subplots(2, 2, figsize=(8.9, 5.02), facecolor="white")
-    fig.subplots_adjust(left=0.105, right=0.98, top=0.936, bottom=0.255,
-                       hspace=0.65, wspace=0.37)
-    for axis, draw in zip(axes.flat, (source_accuracy, similarity, paired_evidence, failure_stages)):
+    width, height = 512, 366
+    fig = plt.figure(figsize=(width / 72, height / 72), facecolor="white")
+    plots = [(51, 228, 183, 110, source_accuracy), (310, 228, 188, 110, similarity),
+             (77, 73, 157, 87, paired_evidence), (310, 73, 188, 87, failure_stages)]
+    for x, y, w, h, draw in plots:
+        axis = fig.add_axes([x / width, y / height, w / width, h / height])
+        axis.tick_params(labelsize=9.4)
+        axis.xaxis.label.set_size(10)
+        axis.yaxis.label.set_size(10)
         draw(axis)
         axis.set_axisbelow(True)
         axis.grid(axis="x" if draw in (paired_evidence, failure_stages) else "y",
-                  color="#dfe6eb", linewidth=0.6)
-        axis.tick_params(length=2.5, width=0.7, color=MUTED)
+                  color="#e8edf1", linewidth=1.44)
+        axis.tick_params(length=2.7, width=1.44, pad=3.1, color=MUTED)
         for spine in axis.spines.values():
             spine.set_color("#abb7bf")
-            spine.set_linewidth(0.65)
-    fig.savefig(HERE / "attribution_evidence.pdf")
+            spine.set_linewidth(1.44)
+    fig.savefig(HERE / "attribution_evidence.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 
@@ -287,8 +292,11 @@ def confirmation_bounds():
     ax.set(xlabel="FI2 query group", ylabel="Max. adjusted upper bound (%)",
            ylim=(0, 0.12), yticks=[0, 0.025, 0.05, 0.075, 0.1])
     ax.set_axisbelow(True)
-    ax.grid(axis="y", linewidth=0.55, color="#dfe6eb")
-    fig.savefig(HERE / "confirmation_far.pdf")
+    ax.grid(axis="y", linewidth=1.21, color="#e6edf1")
+    ax.tick_params(width=1.21)
+    for spine in ax.spines.values():
+        spine.set_linewidth(1.21)
+    fig.savefig(HERE / "confirmation_far.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 
@@ -300,18 +308,21 @@ def coverage_by_rank():
     fig.subplots_adjust(left=0.155, right=0.975, top=0.91, bottom=0.22)
     ax.set_xscale("log", base=2)
     ax.plot(sizes, cover, color=BLUE, linewidth=1.3, marker="o",
-            markersize=3.7, clip_on=False)
-    ax.scatter([32], [cover[2]], color=TEAL, s=32, zorder=3)
-    ax.axvline(32, color=TEAL, linewidth=0.75, linestyle=":")
+            markersize=3.7, markeredgewidth=1.21, clip_on=False)
+    ax.scatter([32], [cover[2]], color=TEAL, s=32, linewidths=1.21, zorder=3)
+    ax.axvline(32, color=TEAL, linewidth=1.21, linestyle=":")
     ax.annotate("29.28% at L = 32", xy=(32, cover[2]), xytext=(14, 63),
                 color=TEAL, fontsize=7.4,
-                arrowprops={"arrowstyle": "->", "color": TEAL, "linewidth": 0.75})
+                arrowprops={"arrowstyle": "->", "color": TEAL, "linewidth": 1.21})
     ax.set_xticks(sizes, ["8", "16", "32", "64", "128", "1,024"])
     ax.set(xlabel="Candidate list size, L", ylabel="Both true IDs present (%)",
            xlim=(7, 1410), ylim=(0, 106), yticks=[0, 25, 50, 75, 100])
     ax.set_axisbelow(True)
-    ax.grid(axis="y", linewidth=0.55, color="#dfe6eb")
-    fig.savefig(HERE / "candidate_coverage.pdf")
+    ax.grid(axis="y", linewidth=1.21, color="#e6edf1")
+    ax.tick_params(width=1.21)
+    for spine in ax.spines.values():
+        spine.set_linewidth(1.21)
+    fig.savefig(HERE / "candidate_coverage.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 

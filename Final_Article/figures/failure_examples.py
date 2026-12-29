@@ -10,10 +10,10 @@ from prc_ss import transforms
 
 
 PANELS = (
-    (4, "A   Candidate omitted"),
-    (1483, "B   Wrong pair accepted"),
-    (188, "C   Correct pair withheld"),
-    (398, "D   Exact recovery"),
+    (4, "a   Candidate omitted"),
+    (1483, "b   Wrong pair accepted"),
+    (188, "c   Correct pair withheld"),
+    (398, "d   Exact recovery"),
 )
 
 
@@ -89,7 +89,7 @@ def draw_figure():
     for y, text in zip(row_y, labels):
         label(1, y, text, BLUE, True, "left")
     for y in (93, 171.5):
-        canvas.plot([0, width], [y, y], linewidth=0.65, color="#aebec8")
+        canvas.plot([0, width], [y, y], linewidth=1.29, color="#aebec8")
     for col, (heading, a, b, query, values) in enumerate(examples):
         middle = stub + (col + 0.5) * pitch
         accent = TEAL if col == 3 else INK

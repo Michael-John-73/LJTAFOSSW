@@ -2,9 +2,9 @@
 
 We ask how often we can identify both contributors to a fully overlapped blend of two independently watermarked images while keeping the false-attribution rate (FAR) within 0.1% in each query group. We use a frozen 48-bit Stable Signature extractor and 1,024 registered keys. We evaluate exact recovery of the unordered pair from one image. Detecting a watermark or identifying just one contributor leaves the two-source question unresolved.
 
-[1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_reproducibility.zip) · [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_feature_inputs.zip) · [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_review_inputs.zip)
+[1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/main/reproducibility/Stable_Signature_reproducibility.zip) · [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_feature_inputs.zip) · [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_review_inputs.zip)
 
-[Versioned repository](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1.1) · [Supplementary Table S5 (CSV)](tables/fi2_processing_contrasts.csv) · [SHA-256 manifest](SHA256SUMS)
+[Original scirep-v1.1 snapshot](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1.1) · [Supplementary Table S5 (CSV)](tables/fi2_processing_contrasts.csv) · [SHA-256 manifest](SHA256SUMS)
 
 ![Experimental workflow from the manuscript](figures/figure_01_workflow.png)
 
@@ -54,11 +54,11 @@ We compared the joint rule and the G2-selected baseline on the same 50,000 FI2-G
 
 | Training seed | Joint only (u) | G2-selected only (v) | Gain (percentage points) | Raw P | Holm-adjusted P |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 11 | 914 | 305 | +1.218 | 5.814 × 10⁻⁷¹ | 1.163 × 10⁻⁷⁰ |
-| 22 | 1,086 | 311 | +1.550 | 9.931 × 10⁻¹⁰¹ | 2.979 × 10⁻¹⁰⁰ |
-| 33 | 461 | 551 | −0.180 | 5.122 × 10⁻³ | 5.122 × 10⁻³ |
+| 11 | 914 | 305 | +1.218 | 5.814198 × 10⁻⁷¹ | 1.162840 × 10⁻⁷⁰ |
+| 22 | 1,086 | 311 | +1.550 | 9.931270 × 10⁻¹⁰¹ | 2.979381 × 10⁻¹⁰⁰ |
+| 33 | 461 | 551 | −0.180 | 5.121859 × 10⁻³ | 5.121859 × 10⁻³ |
 
-For each seed we summed `joint_only` and `comparator_only` across the four `G2_selected_LS` rows of the [processing table](tables/fi2_processing_contrasts.csv). The gain is 100 × (u − v) / 50,000. Archive 1 contains the full counts and probabilities in `controls/c6/results.json`. The reversal at seed 33 leaves the exploratory comparison inconclusive under the cross-seed direction criterion. The locked C6-F comparison uses λ=0.20.
+For each seed we summed `joint_only` and `comparator_only` across the four `G2_selected_LS` rows of the [processing table](tables/fi2_processing_contrasts.csv). The gain is 100 × (u − v) / 50,000. We report the raw and Holm-adjusted P values from `controls/c6/results.json` in archive 1 at the same precision as the Supplementary Information (p. 8). The reversal at seed 33 leaves the exploratory comparison inconclusive under the cross-seed direction criterion. The locked C6-F comparison uses λ=0.20.
 
 ### Recovery by processing condition and training seed
 
@@ -102,11 +102,11 @@ We use four FAR adjustment families on the stored records. The locked analysis u
 
 ## 4. Set up the replay environment
 
-We publish the [scirep-v1.1 snapshot](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1.1) in three archives. We separate the inputs for numerical recounts, feature scoring and training.
+We use the experimental records from [scirep-v1.1](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1.1). We updated the figures, plotting scripts and documentation in archive 1. Archives 2 and 3 retain the original features, training inputs and weights.
 
 | Archive | Contents | Analyses |
 | --- | --- | --- |
-| [1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_reproducibility.zip) | All research scripts, configs, CA2 and FI2 scores, conditions, target IDs, control outcomes, Brier losses, CSVs and figures | Recounts, processing contrasts, calibration sensitivity |
+| [1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/main/reproducibility/Stable_Signature_reproducibility.zip) | All research scripts, configs, CA2 and FI2 scores, conditions, target IDs, control outcomes, Brier losses, CSVs and figures | Recounts, processing contrasts, calibration sensitivity |
 | [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_feature_inputs.zip) | CA2, FI2 and DV-G2 features, 1,024 registered keys, frozen seed-11 networks | Add to archive 1 for primary scoring and penalty selection |
 | [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_review_inputs.zip) | 240,000 training rows, seed-11 schedule, refitted models and the ordinary control, H2f2 predictions | Add to archives 1 and 2 for the training and sensitivity scripts |
 

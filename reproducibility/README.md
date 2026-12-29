@@ -1,10 +1,10 @@
 # Data and code for the Scientific Reports manuscript
 
-We release three archives under [scirep-v1.1](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1.1). We unpack them into one empty directory, preserving their relative paths. [Setup and commands](../README.md) · [Distribution checksums](https://github.com/Michael-John-73/LJTAFOSSW/blob/scirep-v1.1/SHA256SUMS)
+We updated the figures, plotting scripts and documentation in archive 1. We retain the experimental records, features and weights from [scirep-v1.1](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1.1). We unpack them into one empty directory, preserving their relative paths. [Setup and commands](../README.md) · [Distribution checksums](https://github.com/Michael-John-73/LJTAFOSSW/blob/main/SHA256SUMS)
 
 | Download | Internal SHA-256 manifest | File map |
 | --- | --- | --- |
-| [1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_reproducibility.zip) | `SHA256SUMS` | `src/`, `scoring/`, `work_followup/`, `controls/`, `fi2a/`, `records/`, `work/results/`, `tables/`, figures and run instructions |
+| [1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/main/reproducibility/Stable_Signature_reproducibility.zip) | `SHA256SUMS` | `src/`, `scoring/`, `work_followup/`, `controls/`, `fi2a/`, `records/`, `work/results/`, `tables/`, figures and run instructions |
 | [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_feature_inputs.zip) | `FEATURE_SHA256SUMS` | CA2, FI2 and DV-G2 feature matrices, DV labels, test registry and primary I/J weights |
 | [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_review_inputs.zip) | `REVIEW_SHA256SUMS` | Training features, ID and weight targets, seed-11 schedule and settings, saved controls, H2f2 prediction rows |
 

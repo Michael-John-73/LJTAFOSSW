@@ -9,7 +9,7 @@ from matplotlib.lines import Line2D
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT.parents[1] / "work/results/rq1_map.csv"
 WIDTH, HEIGHT = 7.2, 4.8
-INK, MUTED, RULE = "#17232d", "#50616f", "#d6e0e6"
+INK, MUTED, RULE = "#17232d", "#50616f", "#e6edf1"
 TEAL, NAVY, ORANGE, PLUM = "#117d72", "#204968", "#a65c2f", "#853c71"
 STYLES = {
     "J_s11": (r"$J$   Joint", TEAL, "o", "-", 4.1),
@@ -19,10 +19,10 @@ STYLES = {
 }
 
 PANELS = [
-    ("none", "A   No post-processing", [0, 10, 20, 30, 40], [0, 1, 2]),
-    ("jpeg80", "B   JPEG 80", [0, 2, 4, 6, 8], [0, 0.04, 0.08]),
-    ("jpeg50", "C   JPEG 50", [0, 0.4, 0.8, 1.2, 1.6], [0, 0.04, 0.08]),
-    ("resize05", "D   Half-scale resize", [0, 0.1, 0.2, 0.3, 0.4, 0.5], [0, 0.04, 0.08]),
+    ("none", "a   No post-processing", [0, 10, 20, 30, 40], [0, 1, 2]),
+    ("jpeg80", "b   JPEG 80", [0, 2, 4, 6, 8], [0, 0.04, 0.08]),
+    ("jpeg50", "c   JPEG 50", [0, 0.4, 0.8, 1.2, 1.6], [0, 0.04, 0.08]),
+    ("resize05", "d   Half-scale resize", [0, 0.1, 0.2, 0.3, 0.4, 0.5], [0, 0.04, 0.08]),
 ]
 
 
@@ -43,10 +43,10 @@ def read_curves():
 def visual(method):
     _, color, marker, line, ms = STYLES[method]
     return dict(color=color, marker=marker, markersize=ms, linestyle=line,
-                linewidth=1.3 if method != "R_corr" else 0.9,
+                linewidth=1.88 if method != "R_corr" else 1.60,
                 markerfacecolor="white" if method == "I_s11" else color,
-                markeredgecolor=color if method in ("I_s11", "R_corr") else "white",
-                markeredgewidth=0.85 if method in ("I_s11", "R_corr") else 0.55)
+                markeredgecolor=color,
+                markeredgewidth=1.60)
 
 
 def axis(fig, left, bottom, height, ticks, lower=False):
@@ -55,16 +55,17 @@ def axis(fig, left, bottom, height, ticks, lower=False):
     ax.set_ylim(0, ticks[-1] * 1.12)
     ax.set_facecolor("#f3f7fa" if lower else "white")
     ax.set_axisbelow(True)
-    ax.grid(axis="y", color=RULE, linewidth=0.55)
-    ax.axvline(0.5, color="#acbec8", ls=(0, (2, 2)), lw=0.65, zorder=0)
+    ax.grid(axis="y", color=RULE, linewidth=1.60)
+    ax.axvline(0.5, color="#becbd4", ls=(0, (2, 2)), lw=1.60, zorder=0)
     ax.set_yticks(ticks, [f"{v:g}" for v in ticks])
     x = (0.05, 0.20, 0.35, 0.50, 0.65, 0.80, 0.95)
     ax.set_xticks(x, [f"{v:.2f}" for v in x])
-    ax.tick_params(color="#8396a3", labelcolor=INK, length=2, width=0.65, pad=3)
+    ax.tick_params(color="#8396a3", labelcolor=INK, length=2, width=1.60, pad=3)
     ax.tick_params(axis="x", labelbottom=lower, bottom=lower)
     for edge in ("bottom", "left"):
         ax.spines[edge].set_color("#9eafb9")
-        ax.spines[edge].set_linewidth(0.65)
+        ax.spines[edge].set_linewidth(1.60)
+        ax.spines[edge].set_zorder(0.5)
     return ax
 
 
@@ -94,7 +95,7 @@ def main():
             x, y = max(data[t, "R_corr"].items(), key=lambda pair: pair[1])
             low.annotate(rf"$R_{{\mathrm{{corr}}}}$  {y:.2f}%", (x, y),
                          xytext=(0.514, 0.32), textcoords="axes fraction", color=PLUM, ha="center",
-                         va="center", arrowprops=dict(arrowstyle="->", lw=0.7, color=PLUM,
+                         va="center", arrowprops=dict(arrowstyle="->", lw=1.60, color=PLUM,
                                                       shrinkB=3, shrinkA=2))
         elif not any(data[t, "I_s11"].values()):
             low.text(0.5, 0.58, "Both zero at all 19 ratios", ha="center", va="center",
