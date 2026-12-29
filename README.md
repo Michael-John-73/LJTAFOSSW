@@ -14,7 +14,7 @@ We ask how often we can identify both contributors to a fully overlapped blend o
 | --- | --- | --- |
 | ![Source A](examples/figure_01_source_a.png) | ![Source B](examples/figure_01_source_b.png) | ![Blend](examples/figure_01_query.png) |
 
-We extracted these three raster panels directly from the Figure 1 PDF. They show FI-G2 pair 693 from the original study.
+We extracted these three raster panels directly from the Figure 1 PDF. We generated both source images in FI-G2 pair 693 with Stable Diffusion 2.1 using decoders fine-tuned with Stable Signature. We blended the images equally and applied JPEG compression at quality 50.
 
 ## 1. Evaluation protocol
 
@@ -35,6 +35,18 @@ We report the primary seed (11) on 50,000 FI2-G2 pairs. The gain is joint recove
 | Exploratory C6-F, G2-selected baseline (λ=0) | 2,241 (4.482%) | 1,632 (3.264%) | +1.218 | Inconclusive across seeds |
 
 We locked λ=0.20 using pre-threshold exact-set accuracy across all groups on the original development data. For the G2-selected baseline, we screened 23 penalties from 0 to 1.00 using split CA2 FAR bounds and ranked the eligible penalties by calibrated DV-G2 exact recovery. Six values (0, 0.005, 0.01, 0.02, 0.03 and 0.04) tied at 65 of 2,000 pairs. We selected the smallest. All six had a full-CA2 threshold of 0.166887 to six decimals. A pair can reproduce a singleton fit by giving its second member zero weight, so the winning margin of a singleton is at most λ. None of these six cutoffs allows a singleton to pass. On the reused FI2 queries, the G2-selected baseline led the joint judge by 0.180 points at seed 33. [Development penalty grid](tables/c6_development_grid.csv) · [Paired effects](tables/paired_comparisons.csv)
+
+### Paired counts for the exploratory pair-only control
+
+We required the independent rule to return both IDs or abstain. After recalibration on CA2, we compared it with the locked joint rule on the same 50,000 FI2-G2 pairs at each seed. We applied Holm adjustment to these three two-sided exact McNemar tests as a separate family. The locked H1-F comparison still uses the original independent rule.
+
+| Training seed | Joint only | Recalibrated independent only | Gain (percentage points) | Raw P | Holm-adjusted P |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 11 | 2,124 | 7 | +4.234 | 2.517161 × 10⁻⁶²² | 5.034322 × 10⁻⁶²² |
+| 22 | 2,256 | 13 | +4.486 | 1.210845 × 10⁻⁶⁴⁹ | 3.632535 × 10⁻⁶⁴⁹ |
+| 33 | 1,405 | 16 | +2.778 | 4.231063 × 10⁻³⁹¹ | 4.231063 × 10⁻³⁹¹ |
+
+We report the [seed-level counts, paired intervals and P values](tables/h1_pair_only_by_seed.csv) from `controls/h1/results.json` in archive 1. For each seed we use `J_vs_pair.p_exact` and `J_vs_pair.holm_p`. We retain these values as strings when reading the CSV because they fall below the range of double precision.
 
 ### Paired counts for the exploratory λ=0 comparison
 
