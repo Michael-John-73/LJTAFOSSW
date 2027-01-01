@@ -1,0 +1,378 @@
+{
+  "main_conditions": [
+    {
+      "cond_id": 0,
+      "alpha": 0.2,
+      "T": "none"
+    },
+    {
+      "cond_id": 1,
+      "alpha": 0.35,
+      "T": "none"
+    },
+    {
+      "cond_id": 2,
+      "alpha": 0.5,
+      "T": "none"
+    },
+    {
+      "cond_id": 3,
+      "alpha": 0.65,
+      "T": "none"
+    },
+    {
+      "cond_id": 4,
+      "alpha": 0.8,
+      "T": "none"
+    },
+    {
+      "cond_id": 5,
+      "alpha": 0.2,
+      "T": "jpeg80"
+    },
+    {
+      "cond_id": 6,
+      "alpha": 0.35,
+      "T": "jpeg80"
+    },
+    {
+      "cond_id": 7,
+      "alpha": 0.5,
+      "T": "jpeg80"
+    },
+    {
+      "cond_id": 8,
+      "alpha": 0.65,
+      "T": "jpeg80"
+    },
+    {
+      "cond_id": 9,
+      "alpha": 0.8,
+      "T": "jpeg80"
+    },
+    {
+      "cond_id": 10,
+      "alpha": 0.2,
+      "T": "jpeg50"
+    },
+    {
+      "cond_id": 11,
+      "alpha": 0.35,
+      "T": "jpeg50"
+    },
+    {
+      "cond_id": 12,
+      "alpha": 0.5,
+      "T": "jpeg50"
+    },
+    {
+      "cond_id": 13,
+      "alpha": 0.65,
+      "T": "jpeg50"
+    },
+    {
+      "cond_id": 14,
+      "alpha": 0.8,
+      "T": "jpeg50"
+    },
+    {
+      "cond_id": 15,
+      "alpha": 0.2,
+      "T": "resize05"
+    },
+    {
+      "cond_id": 16,
+      "alpha": 0.35,
+      "T": "resize05"
+    },
+    {
+      "cond_id": 17,
+      "alpha": 0.5,
+      "T": "resize05"
+    },
+    {
+      "cond_id": 18,
+      "alpha": 0.65,
+      "T": "resize05"
+    },
+    {
+      "cond_id": 19,
+      "alpha": 0.8,
+      "T": "resize05"
+    }
+  ],
+  "main_conditions_sha": "9babbc26405901a72b1c88d7026704b35bc45d6bfb05daf1ee0d02f51356f4ca",
+  "h2_conditions": [
+    {
+      "cond_id": 0,
+      "alpha": 0.05,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 1,
+      "alpha": 0.1,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 2,
+      "alpha": 0.15,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 3,
+      "alpha": 0.2,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 4,
+      "alpha": 0.25,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 5,
+      "alpha": 0.3,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 6,
+      "alpha": 0.35,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 7,
+      "alpha": 0.4,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 8,
+      "alpha": 0.45,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 9,
+      "alpha": 0.5,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 10,
+      "alpha": 0.55,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 11,
+      "alpha": 0.6,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 12,
+      "alpha": 0.65,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 13,
+      "alpha": 0.7,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 14,
+      "alpha": 0.75,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 15,
+      "alpha": 0.8,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 16,
+      "alpha": 0.85,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 17,
+      "alpha": 0.9,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 18,
+      "alpha": 0.95,
+      "T": "jpeg35"
+    },
+    {
+      "cond_id": 19,
+      "alpha": 0.05,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 20,
+      "alpha": 0.1,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 21,
+      "alpha": 0.15,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 22,
+      "alpha": 0.2,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 23,
+      "alpha": 0.25,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 24,
+      "alpha": 0.3,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 25,
+      "alpha": 0.35,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 26,
+      "alpha": 0.4,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 27,
+      "alpha": 0.45,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 28,
+      "alpha": 0.5,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 29,
+      "alpha": 0.55,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 30,
+      "alpha": 0.6,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 31,
+      "alpha": 0.65,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 32,
+      "alpha": 0.7,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 33,
+      "alpha": 0.75,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 34,
+      "alpha": 0.8,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 35,
+      "alpha": 0.85,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 36,
+      "alpha": 0.9,
+      "T": "resize05_jpeg50"
+    },
+    {
+      "cond_id": 37,
+      "alpha": 0.95,
+      "T": "resize05_jpeg50"
+    }
+  ],
+  "h2_conditions_sha": "671ab286784ac2695b5de05c859a82ba96586aa00c416a72c6285d2c7b78972d",
+  "split_access": {
+    "old_FI": {
+      "stages": {
+        "historical": null
+      },
+      "role": "historical_diagnostic (read-only)"
+    },
+    "old_TR": {
+      "stages": {
+        "dev-controls": null,
+        "alt-c3r": null,
+        "alt-c45r": null
+      },
+      "role": "development (A5 training, C3/C4/C5 diagnostics, alt training)"
+    },
+    "old_DV": {
+      "stages": {
+        "dev-controls": null,
+        "alt-c3r": null,
+        "alt-c45r": null
+      },
+      "role": "development (A5 halves, power scenarios, alt selection)"
+    },
+    "CA2": {
+      "stages": {
+        "make-data": null,
+        "calibrate": null
+      },
+      "role": "tau selection only"
+    },
+    "FI2": {
+      "stages": {
+        "make-data": null,
+        "score": "evaluation_lock.json"
+      },
+      "role": "confirmation; opened once after lock"
+    },
+    "H2d2": {
+      "stages": {
+        "make-data": null,
+        "fit-explainer": "evaluation_lock.json"
+      },
+      "role": "explainer fit and base rate (after J/tau lock)"
+    },
+    "H2f2": {
+      "stages": {
+        "make-data": null,
+        "score-h2": "explainer_lock.json"
+      },
+      "role": "explainer single evaluation after explainer lock"
+    }
+  },
+  "generation_inherited": {
+    "generation": {
+      "resolution": 512,
+      "guidance_scale": 3.0,
+      "steps": 50,
+      "scheduler": "DDIM",
+      "latent_scaling_factor": 0.18215,
+      "e0_prompts": 64
+    },
+    "ss_official": {
+      "batch_size": 4,
+      "img_size": 256,
+      "loss_i": "watson-vgg",
+      "loss_w": "bce",
+      "lambda_i": 0.2,
+      "lambda_w": 1.0,
+      "optimizer": "AdamW,lr=5e-4",
+      "steps": 100,
+      "warmup_steps": 20,
+      "num_bits": 48,
+      "log_freq": 10,
+      "save_img_freq": 1000,
+      "train_images": 500,
+      "val_images": 1000,
+      "official_val_keys": 16,
+      "light_val_images": 64
+    }
+  }
+}

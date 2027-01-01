@@ -1,5 +1,13 @@
 # Data and code for the Scientific Reports manuscript
 
+## FI3
+
+We distribute [Supplementary Data S1](Supplementary_Data_S1.zip) with the FI3 source, fixed calibration inputs, trained weights, schedules, query assignments and published decisions. [Supplementary Data S2](Supplementary_Data_S2.zip) adds the four feature arrays. We extract both files to the same parent folder. We use the [FI3 instructions](../FI3/README.md) for setup and commands.
+
+We run the numerical recount from S1 with NumPy and SciPy. We use PyTorch for a new statistical analysis or a full replay from S1 and S2. We use archive 3 below only for optional fitting of new B models. Regeneration from WIT and COCO requires the external datasets and model files listed in the FI3 instructions.
+
+## Earlier COCO and FI2 archives
+
 We updated the figures, plotting scripts and documentation in archive 1. We retain the experimental records, features and weights from [scirep-v1.1](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1.1). We unpack them into one empty directory, preserving their relative paths. [Setup and commands](../README.md) · [Distribution checksums](https://github.com/Michael-John-73/LJTAFOSSW/blob/main/SHA256SUMS)
 
 | Download | Internal SHA-256 manifest | File map |

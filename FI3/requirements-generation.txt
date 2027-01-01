@@ -1,0 +1,21 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+-r requirements-inference.txt
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+numpy==1.26.4
+scipy==1.11.4
+pillow
+tqdm
+psutil
+diffusers==0.31.0
+accelerate==1.1.1
+transformers==4.46.3
+huggingface_hub==0.36.2
+safetensors==0.8.0
+pytorch-lightning==1.9.5
+omegaconf==2.1.1
+einops==0.3.0
+augly==1.0.0
+lpips==0.1.4
+scikit-image==0.22.0
+setuptools<81

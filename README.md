@@ -1,4 +1,34 @@
-# Limits of joint two-source attribution in blended Stable Signature images
+# Learned pair verification improves two-source attribution in blended Stable Signature images
+
+We use FI2 to identify a gap between proposing the correct pair and accepting it. We then freeze the rule and evaluate method B on 45,000 new source pairs in FI3. B verifies the highest-ranked nonnegative least-squares pair and returns that pair or abstains. We compare B with the learned joint rule J and unpenalized least squares R0 under the original and matched calibration policies. Exact recovery and incorrect attribution use all queries in the relevant group as the denominator.
+
+## FI3 independent evaluation
+
+[Supplementary Data S1 · executable code, calibration, weights and records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/main/reproducibility/Supplementary_Data_S1.zip) · [Supplementary Data S2 · extracted features](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/main/reproducibility/Supplementary_Data_S2.zip) · [Full instructions](FI3/README.md) · [Checksums](SHA256SUMS)
+
+We use the following commands from the repository root in a Python 3.12 environment. The files under `FI3/` show the source directly. The archives supply the inputs in the same directory structure.
+
+~~~sh
+python -m zipfile -e reproducibility/Supplementary_Data_S1.zip replay
+python -m zipfile -e reproducibility/Supplementary_Data_S2.zip replay
+cd replay/FI3
+python -m pip install -r requirements.txt
+python recount_fi3.py
+~~~
+
+For a full replay from features on CUDA we use the following commands in the same directory.
+
+~~~sh
+python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install -r requirements-inference.txt
+python run_fi3.py --out ../fi3-run
+~~~
+
+We read the new report at `../fi3-run/analysis/report.md`. The replay reconstructs CA2 cutoffs, scores all four FI3 groups and recomputes the paired statistics. We keep the released predictions and the new output separate. The [FI3 guide](FI3/README.md) also covers statistical analysis from S1 alone, optional B training and image reconstruction. We need no external image or generation model for feature-based replay.
+
+## Earlier COCO and FI2 studies
+
+We retain the original numbering in the historical files below. Figures 2–4 of that release correspond to Figures 3, 4 and S4 of the FI3 manuscript. Tables 2 and 3 correspond to Tables 3 and 4.
 
 We ask whether the rule that most often recovers both source IDs also gives the best chance of identifying at least one source without naming an absent one. We blend two independently generated images with different content across the entire frame. From one blend, a frozen Stable Signature extractor produces a single score vector. We rank 1,024 registered 48-bit keys and compare the rules on the same 32 candidates under a 0.1% false-attribution rate (FAR) limit for the sampled mixture in each query group.
 
@@ -238,4 +268,4 @@ We store new weights under `replay_outputs/refits/`. With `--refitted` we read t
 - We include the [original generation, training and evaluation pipeline](src/), [study configurations](src/configs/), [follow-up stages](src/ss_followup/), [secondary FI2 analysis](src/fi2a.py), [pair-only control](work_followup/h1f_pair_min_v1/pair_control.py) and [penalty reselection](work_followup/c6f_lambda_dev_v1/lambda_control.py). The original stages rely on the historical workspace. For portable execution we use the commands in Sections 4–7.
 - We include four [earlier E5/E6 module variants](historical/e5_e6/prc_ss/) separately from the follow-up modules. The release uses relative paths and portable manifests. The original lock and its run-specific digests describe the historical files. We do not use this release to overwrite or reissue the lock.
 - We record the [experimental environment](requirements-experiment.txt) and Stable Signature revision `c91217c06e953a4eaf270ef9de4a3939bcea3366`. The [upstream implementation](https://github.com/facebookresearch/stable_signature/tree/c91217c06e953a4eaf270ef9de4a3939bcea3366), original COCO and WIT inputs, caption assignments, Stable Diffusion 2.1 base, Watson-VGG weights and the 48-bit extractor require separate access. We do not redistribute those external assets, the full image collection or historical machine state. Full pixel-level regeneration requires these inputs in a separate workspace.
-- We provide the figure PDFs for [Fig. 1](figures/figure_01_workflow.pdf), [Fig. 2](figures/figure_02_operating_range.pdf), [Fig. 3](figures/figure_05_attribution_evidence.pdf), [Fig. 4](figures/figure_07_decision_sensitivity.pdf), [Fig. S1](figures/figure_03_confirmation_far.pdf), [Fig. S2](figures/figure_04_candidate_coverage.pdf) and [Fig. S3](figures/figure_06_failure_examples.pdf). The [figure-building sources](Final_Article/figures/) refer to the original workspace and image assets.
+- We provide the earlier figure PDFs for [Fig. 1](figures/figure_01_workflow.pdf), [Fig. 2](figures/figure_02_operating_range.pdf), [Fig. 3](figures/figure_05_attribution_evidence.pdf), [Fig. 4](figures/figure_07_decision_sensitivity.pdf), [Fig. S1](figures/figure_03_confirmation_far.pdf), [Fig. S2](figures/figure_04_candidate_coverage.pdf) and [Fig. S3](figures/figure_06_failure_examples.pdf). The [figure-building sources](Final_Article/figures/) refer to the original workspace and image assets.
