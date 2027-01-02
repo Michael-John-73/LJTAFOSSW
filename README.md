@@ -1,10 +1,28 @@
 # Learned pair verification improves two-source attribution in blended Stable Signature images
 
-We use FI2 to identify a gap between proposing the correct pair and accepting it. We then freeze the rule and evaluate method B on 45,000 new source pairs in FI3. B verifies the highest-ranked nonnegative least-squares pair and returns that pair or abstains. We compare B with the learned joint rule J and unpenalized least squares R0 under the original and matched calibration policies. Exact recovery and incorrect attribution use all queries in the relevant group as the denominator.
+[Zenodo archive of the combined supplement](https://zenodo.org/records/25434476) · [FI3 reproduction guide](FI3/README.md) · [Data and code index](reproducibility/README.md)
+
+We tested whether a learned decision to report or withhold a candidate pair improves recovery of both source identifiers. In the exploratory FI2 analysis, unpenalized least squares selected the correct pair in 9,112 of 50,000 blends, yet the residual margin returned only 1,632 of those pairs. We trained method B to verify the best-fitting pair and locked the models and thresholds before generating the independent FI3 sample.
 
 ## FI3 independent evaluation
 
-[Supplementary Data S1 · executable code, calibration, weights and records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/main/reproducibility/Supplementary_Data_S1.zip) · [Supplementary Data S2 · extracted features](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/main/reproducibility/Supplementary_Data_S2.zip) · [Full instructions](FI3/README.md) · [Checksums](SHA256SUMS)
+We evaluated all three training seeds on the same 45,000 blends of two registered sources (G2). We matched the calibration allowance across methods at up to seven false attributions per CA2 group. The denominator for exact recovery includes abstentions. The three rows share the same source pairs.
+
+| Training seed | B, exact pairs | B, exact recovery | B, adjusted lower bound | Joint scoring (J) | Residual margin (R0) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 11 | 3,065 | 6.811% | 6.467% | 5.269% | 4.280% |
+| 22 | 3,077 | 6.838% | 6.493% | 5.611% | 4.280% |
+| 33 | 2,973 | 6.607% | 6.268% | 5.476% | 4.280% |
+
+**What improved.** B and R0 selected the same candidate on all 45,000 queries. Of the 8,276 correct candidates, B returned 36.71% on average across seeds and R0 returned 23.27%. B recovered 1,047–1,151 more pairs per seed than R0. The comparison with J measures the difference between complete decision systems.
+
+**Statistical evidence.** All three adjusted lower bounds for B exceeded 5.5%. All 12 paired comparisons against J and R0 at the original and matched comparator cutoffs favoured B (Bonferroni-adjusted P < 0.001 each). All 44 adjusted upper bounds on false attribution across 11 policies and four query groups were below 0.1%. The largest was 0.08984% overall and 0.04989% for B.
+
+**Limits.** B recovered 6.752% of G2 pairs on average and abstained on 93.234%. Mean recovery fell to 2.354% across 33,451 compressed or resized blends and to 0.366% after resizing alone. When one correct identifier without any false identifier sufficed, J supplied a reliable lead more often than B (45.077% versus 6.752%). We used one 48-bit Stable Signature extractor and a fixed registry of 1,024 keys.
+
+### Reproduce the FI3 results
+
+[Supplementary Data S1 · executable code, calibration, weights and records](https://raw.githubusercontent.com/Michael-John-73/LVITABSSI/main/reproducibility/Supplementary_Data_S1.zip) · [Supplementary Data S2 · extracted features](https://raw.githubusercontent.com/Michael-John-73/LVITABSSI/main/reproducibility/Supplementary_Data_S2.zip) · [Full instructions](FI3/README.md) · [Checksums](SHA256SUMS)
 
 We use the following commands from the repository root in a Python 3.12 environment. The files under `FI3/` show the source directly. The archives supply the inputs in the same directory structure.
 
@@ -32,9 +50,9 @@ We retain the original numbering in the historical files below. Figures 2–4 of
 
 We ask whether the rule that most often recovers both source IDs also gives the best chance of identifying at least one source without naming an absent one. We blend two independently generated images with different content across the entire frame. From one blend, a frozen Stable Signature extractor produces a single score vector. We rank 1,024 registered 48-bit keys and compare the rules on the same 32 candidates under a 0.1% false-attribution rate (FAR) limit for the sampled mixture in each query group.
 
-[1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/main/reproducibility/Stable_Signature_reproducibility.zip) · [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_feature_inputs.zip) · [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_review_inputs.zip)
+[1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LVITABSSI/main/reproducibility/Stable_Signature_reproducibility.zip) · [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LVITABSSI/scirep-v1.1/reproducibility/Stable_Signature_feature_inputs.zip) · [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LVITABSSI/scirep-v1.1/reproducibility/Stable_Signature_review_inputs.zip)
 
-[Original scirep-v1.1 snapshot](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1.1) · [Supplementary Table S5 (CSV)](tables/fi2_processing_contrasts.csv) · [SHA-256 manifest](SHA256SUMS)
+[Original scirep-v1.1 snapshot](https://github.com/Michael-John-73/LVITABSSI/tree/scirep-v1.1) · [Supplementary Table S5 (CSV)](tables/fi2_processing_contrasts.csv) · [SHA-256 manifest](SHA256SUMS)
 
 ![Experimental workflow from the manuscript](figures/figure_01_workflow.png)
 
@@ -146,13 +164,13 @@ We use four FAR adjustment families on the stored records. The locked analysis u
 
 ## 4. Set up the replay environment
 
-We use the experimental records from [scirep-v1.1](https://github.com/Michael-John-73/LJTAFOSSW/tree/scirep-v1.1). We updated the figures, plotting scripts and documentation in archive 1. Archives 2 and 3 retain the original features, training inputs and weights.
+We use the experimental records from [scirep-v1.1](https://github.com/Michael-John-73/LVITABSSI/tree/scirep-v1.1). We updated the figures, plotting scripts and documentation in archive 1. Archives 2 and 3 retain the original features, training inputs and weights.
 
 | Archive | Contents | Analyses |
 | --- | --- | --- |
-| [1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/main/reproducibility/Stable_Signature_reproducibility.zip) | All research scripts, configs, CA2 and FI2 scores, conditions, target IDs, control outcomes, Brier losses, CSVs and figures | Recounts, processing contrasts, calibration sensitivity |
-| [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_feature_inputs.zip) | CA2, FI2 and DV-G2 features, 1,024 registered keys, frozen seed-11 networks | Add to archive 1 for primary scoring and penalty selection |
-| [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/scirep-v1.1/reproducibility/Stable_Signature_review_inputs.zip) | 240,000 training rows, seed-11 schedule, refitted models and the ordinary control, H2f2 predictions | Add to archives 1 and 2 for the training and sensitivity scripts |
+| [1. Code and numerical records](https://raw.githubusercontent.com/Michael-John-73/LVITABSSI/main/reproducibility/Stable_Signature_reproducibility.zip) | All research scripts, configs, CA2 and FI2 scores, conditions, target IDs, control outcomes, Brier losses, CSVs and figures | Recounts, processing contrasts, calibration sensitivity |
+| [2. Features and primary weights](https://raw.githubusercontent.com/Michael-John-73/LVITABSSI/scirep-v1.1/reproducibility/Stable_Signature_feature_inputs.zip) | CA2, FI2 and DV-G2 features, 1,024 registered keys, frozen seed-11 networks | Add to archive 1 for primary scoring and penalty selection |
+| [3. Training inputs and control weights](https://raw.githubusercontent.com/Michael-John-73/LVITABSSI/scirep-v1.1/reproducibility/Stable_Signature_review_inputs.zip) | 240,000 training rows, seed-11 schedule, refitted models and the ordinary control, H2f2 predictions | Add to archives 1 and 2 for the training and sensitivity scripts |
 
 We use a new directory for the extracted files. The ZIPs share a directory layout and have separate internal manifests. The GitHub source download alone does not unpack the data. The repository-level checksum file covers the downloads, whereas the numerical ZIP has its own `SHA256SUMS`. We keep these manifests separate.
 

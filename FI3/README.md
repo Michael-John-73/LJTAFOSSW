@@ -4,6 +4,25 @@
 
 We chose method B after examining FI2. We locked the verification rule and all thresholds before generating the independent FI3 evaluation sample. We use one observation per source pair per group. The three fits share the same 45,000 G2 pairs. We do not pool FI2 and FI3.
 
+## FI3 results and replay checks
+
+[Zenodo archive of the combined supplement](https://zenodo.org/records/25434476) · [GitHub repository](https://github.com/Michael-John-73/LVITABSSI)
+
+We use the expanded analysis in `results.json` for Table 2 and Supplementary Tables S8–S11. The counts below use the matched CA2 allowance of seven false attributions per group. Each column uses the same 45,000 G2 queries.
+
+| Quantity | Seed 11 | Seed 22 | Seed 33 |
+| --- | ---: | ---: | ---: |
+| B, exact pairs | 3,065 | 3,077 | 2,973 |
+| B, exact recovery | 6.811% | 6.838% | 6.607% |
+| B, adjusted lower bound | 6.467% | 6.493% | 6.268% |
+| J, exact pairs | 2,371 | 2,525 | 2,464 |
+| R0, exact pairs | 1,926 | 1,926 | 1,926 |
+| B, false attributions in G2 | 7 | 9 | 3 |
+
+B and R0 selected identical pairs on all 45,000 G2 queries. B retained 36.71% of the 8,276 correct first choices on average, compared with 23.27% for R0. Mean exact recovery was 6.752% for B, 5.452% for J and 4.280% for R0. B abstained on 93.234% of queries on average. Across 33,451 processed blends, mean recovery for B was 2.354%.
+
+All three adjusted lower bounds exceeded 5.5%. All 12 paired comparisons favoured B (Bonferroni-adjusted P < 0.001 each). The largest of the 44 adjusted upper bounds on false attribution was 0.08984%, below the 0.1% limit. We evaluated recovery and groupwise false attribution in separate multiplicity families.
+
 ## Supplementary Data S1 and Supplementary Data S2
 
 We supply the FI3 decisions, labels, CA2 calibration inputs, fitted weights, training and model definitions, selection records and numerical replay code in Supplementary Data S1. We supply the four extracted arrays in Supplementary Data S2. To inspect both, we extract the two archives into the same parent directory. The second archive adds FI3/features/ without replacing files. The SHA256SUMS in FI3/ covers the contents of S1. SHA256SUMS_S2 in FI3/ covers S2. We compute both lists relative to FI3/.
@@ -55,7 +74,7 @@ Our original CUDA batches are 4,096 for B/R0 and 8,192 for J. On a smaller GPU w
 
 ## Optional training of method B
 
-We use CUDA, the inference dependencies, S1 and the earlier [training inputs](https://raw.githubusercontent.com/Michael-John-73/LJTAFOSSW/main/reproducibility/Stable_Signature_review_inputs.zip). With a copy of that ZIP in the parent of `FI3/` we run:
+We use CUDA, the inference dependencies, S1 and the earlier [training inputs](https://raw.githubusercontent.com/Michael-John-73/LVITABSSI/main/reproducibility/Stable_Signature_review_inputs.zip). With a copy of that ZIP in the parent of `FI3/` we run:
 
 ~~~sh
 python -m zipfile -e ../Stable_Signature_review_inputs.zip ../review-inputs
@@ -102,6 +121,6 @@ We supply the complete calibration, inference and analysis routines as executabl
 - We use the pair index to align decisions. A slot of -1 denotes an absent output. The query files give the registered truth in id1 and id2. Transform codes 0, 1, 2 and 3 denote no processing, JPEG 80, JPEG 50 and resizing. We score a reliable lead only if the returned set is nonempty and contains no incorrect ID. The original lead field in results.json counts any overlap.
 - The calibration directory contains compact CA2 score and label extracts for the seven source models. We retained the original FI3 predictions, query arrays, saved confidence scores, outcomes and feature vectors. The original digest in design.json refers to the internal lock, which includes local paths. We provide its analysis settings and policies. We include checksums for the packaged copies.
 - We include the pair solver and neural modules under source. The original CUDA implementation used PyTorch 2.11 and CUDA 12.8. The first 1,024 binary rows of weights/keys.npy form the registry. The H1 checkpoint stores its state dictionary under weights. We use the one-pair Hybrid model with mask_extra=False.
-- We provide earlier COCO and FI2 records at https://github.com/Michael-John-73/LJTAFOSSW with their original numbering and checksums. The earlier Figures 2, 3 and 4 now appear as Figures 3, 4 and Supplementary Figure S4. The earlier Tables 2 and 3 are now Tables 3 and 4, and the original processing counts accompany Supplementary Table S5.
+- We provide earlier COCO and FI2 records at https://github.com/Michael-John-73/LVITABSSI with their original numbering and checksums. The earlier Figures 2, 3 and 4 now appear as Figures 3, 4 and Supplementary Figure S4. The earlier Tables 2 and 3 are now Tables 3 and 4, and the original processing counts accompany Supplementary Table S5.
 
 We distribute derived numerical data for replay. Original captions, source images, external model checkpoints and the complete image-generation environment are outside this package.
