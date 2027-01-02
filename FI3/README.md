@@ -36,7 +36,7 @@ In the complete supplementary archive we start inside `FI3/` and omit the extrac
 
 1. We derive the seven matched cutoffs from CA2, retaining the four original comparator cutoffs. For each of the seven underlying models we find the eighth largest incorrect proposal score in each group and use the maximum across groups. We accept scores strictly above the cutoff. We compare the eleven policies with `design.json` before applying them to FI3.
 2. We restore the three B and three J fits and the key registry. We score G0–G3 from the 48-dimensional arrays in S2. We record score and decision arrays in `../fi3-run/scoring/predictions/` and record the cutoffs and input digests alongside them.
-3. We align the rows by pair, compute exact recovery and false-attribution bounds, and perform paired comparisons, Holm adjustment and a 20,000-draw paired bootstrap (seed 90503). We report both decision families separately. We read `analysis/report.md`, `analysis/results.json`, `analysis/outcomes.npz` and `analysis/complete.json` under the new run directory.
+3. We align outcomes by source pair and apply the Bonferroni correction to the two-sided exact McNemar tests. The expanded FI3 analysis uses 15 recovery tests (three lower bounds and 12 paired comparisons) and a separate family of 44 one-sided false-attribution bounds. The original analysis uses nine recovery tests and 28 false-attribution bounds. We compute pointwise 95% confidence intervals from 20,000 paired bootstrap draws (seed 90503). We read `analysis/report.md`, `analysis/results.json`, `analysis/outcomes.npz` and `analysis/complete.json` under the new run directory.
 
 For separate stages we use fresh output paths. The second command consumes the predictions from the first.
 

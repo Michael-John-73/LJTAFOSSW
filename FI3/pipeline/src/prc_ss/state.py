@@ -67,7 +67,7 @@ class State:
         with (self.dir / name).open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-    def change(self, what: str, why: str, by: str = "ai") -> None:
+    def change(self, what: str, why: str, by: str = "unspecified") -> None:
         self._append("changes.jsonl", {"what": what, "why": why, "by": by})
 
     # gating ------------------------------------------------------------------

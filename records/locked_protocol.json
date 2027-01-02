@@ -3,7 +3,7 @@
   "design_version": "2026-12-08",
   "run_id": "ss_overlap_followup_v1",
   "base_protocol": "hypothesis_rev4_design_v2_20261023",
-  "instruction_doc": "C1-C6_실패원인_및_후속실험_AI코딩지시서.md",
+  "instruction_doc": "README.md",
   "followup_config_sha": "8b11d27690fd18e7866154201f1d6df6a6bdf141a2f9bba84e4fe0ca64a02218",
   "old_study_config_hash": "24129e8f1df0b16bedff2af0b71ad9f87c07312395ac3c32f2e2893b3989f1ac",
   "old_inputs_sha": "fbf9090b261b36c12a5ac1b6eef5f096e71eb14d651cba01fe878d473861613f",
